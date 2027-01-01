@@ -214,8 +214,8 @@ function control(action,id,title,body,cls='',pressed){
 }
 function meta(r,n){
  const episodeText=r.part?tr('Odc. ')+r.start+(r.start===r.end?'':'–'+r.end):r.count+tr(' odc.');
- return '<span class="meta"><span>'+icon(r.season?'tv':'film')+tr(r.type)+'</span><b class="released"></b><span class="released">'+r.year+'</span><b></b>'+
- (r.season?'<span class="episodes">'+(n?(r.part?episodeText+' · ':'')+n+'/'+r.count+tr(' odc.'):episodeText)+'</span>':'<span>'+icon('clock')+duration(r)+'</span>')+'</span>';
+ return '<span class="meta"><span>'+tr(r.type)+'</span>'+(period(r)===String(r.year)?'':'<b></b><span>'+r.year+'</span>')+'<b></b>'+
+ (r.season?'<span class="episodes">'+(n?(r.part?episodeText+' · ':'')+n+'/'+r.count+tr(' odc.'):episodeText)+'</span>':'<span>'+duration(r)+'</span>')+'</span>';
 }
 function saveBtn(r,cls=''){
  return control('save',r.id,(marked(r)?tr('Usuń z zapisanych'):tr('Zapisz'))+' · '+fullName(r),icon('bookmark'),cls+(marked(r)?' marked':''),marked(r));
@@ -224,12 +224,12 @@ function rowHTML(r){
  const n=count(r),seen=n===r.count;
  let tag=r.season?tr('Sezon ')+r.season:'';
  const extra=foxGroups[r.track]?(r.track==='f'?'X-Men · Fox':'Fox · '+r.year):r.track==='a'?'':r.track==='t'?'Marvel TV':r.track==='s'?'Sony':r.track==='x'?tr('Inny świat'):r.track==='b'?tr('Dodatek'):'';
- const tagHTML=[tag,r.optional?'':extra].filter(Boolean).map(t=>'<span class="tag">'+t+'</span>').join('')+
+ const tagHTML=[tag,filmPhases[r.id],r.optional?'':extra].filter(Boolean).map(t=>'<span class="tag">'+t+'</span>').join('')+
  (r.optional?'<span class="tag opt" title="'+plLabel(r)+tr('">Opcjonalne</span>'):'');
  const title=fullName(r);
  return '<article id="r-'+r.id+'" data-watched="'+n+'" class="entry '+(seen?'seen':n?'partial':'')+'"><span class="num">'+numberOf(r)+'</span><div class="card">'+
- control('detail',r.id,tr('Szczegóły · ')+title,'<img alt="" class="thumb" src="img/'+r.pic+'.svg" loading="'+(r.num<=5?'eager':'lazy')+'"><span class="copy"><span class="title">'+r.title+tagHTML+'</span>'+meta(r,n)+'<span class="smalltime">'+icon('calendar')+period(r)+'</span></span>','info')+
- tr('<div class="watchCol"><span class="time" title="Czas akcji">')+icon('calendar')+period(r)+'</span>'+quickWatch(r)+'</div><div class="rowbtns">'+saveBtn(r)+
+ control('detail',r.id,tr('Szczegóły · ')+title,'<img alt="" class="thumb" src="img/'+r.pic+'.svg" loading="'+(r.num<=5?'eager':'lazy')+'"><span class="copy"><span class="title">'+r.title+tagHTML+'</span>'+meta(r,n)+'</span>','info')+
+ tr('<div class="watchCol"><span class="time"><span class="srOnly">Czas akcji: </span>')+period(r)+'</span>'+quickWatch(r)+'</div><div class="rowbtns">'+saveBtn(r)+
  control('toggle',r.id,(seen?tr('Cofnij oznaczenie'):tr('Oznacz jako obejrzane'))+' · '+title,'<span>'+(n?icon(seen?'check':'minus'):'')+'</span>','check',seen)+
  control('detail',r.id,tr('Otwórz · ')+title,icon('right'))+'</div></div></article>';
 }
@@ -255,7 +255,8 @@ function nextBanner(row){
  const ep=row.season?row.units.find(u=>!data.seen.includes(u))?.split(':')[1]:null;
  const line=tr('Następny seans')+' · '+(ep?'S'+row.season+' E'+ep:row.year);
  const title=esc(row.title);
- banner.innerHTML='<small>'+line+'</small><span>'+title+icon('right')+'</span>';
+ banner.innerHTML='<span>'+title+'</span><small>'+line+'</small>';
+ banner.classList.toggle('long',row.title.length>24);
  banner.title=row.title+' · '+line;
  banner.setAttribute('aria-label',banner.title);
 }
@@ -279,7 +280,6 @@ function summary(list){
  const percent=!total?0:n===total?100:Math.min(99,Math.round(fraction/total*1000)/10);
  const pretty=percent.toLocaleString(tr('pl-PL'),{maximumFractionDigits:1})+'%';
  $('#heading').innerHTML=savedOnly?tr('Zapisane <span>tytuły</span>'):data.collection==='archive'?tr('Archiwum <span>Spider-Mana</span>'):tr('Chronologia <span>MCU</span>');
- $('#heading').classList.toggle('long',!savedOnly&&data.collection==='archive');
  $('#progressLabel').textContent=savedOnly?tr('Postęp na liście'):activeCount()?tr('Postęp w wyborze'):tr('Twój postęp');
  $('#score').innerHTML='<b>'+n+'</b> / '+total+tr(' obejrzanych <strong>')+pretty+'</strong>';
  $('.bar span').style.width=percent+'%';
@@ -292,6 +292,8 @@ function summary(list){
  $('[data-act=chapters]').disabled=!total;
  $('#home').classList.toggle('selected',!savedOnly);
  $('#saved').classList.toggle('selected',savedOnly);
+ $('#home').setAttribute('aria-current',savedOnly?'false':'page');
+ $('#saved').setAttribute('aria-current',savedOnly?'page':'false');
  $('#savedCount').textContent=data.saved.length||'';
 }
 function setActionState(button,label,on){
@@ -350,13 +352,13 @@ function renderRows(shown,list,changed){
   if(!group){
    group=document.createElement('section');
    group.id='g-'+i;group.className='group';
-   group.innerHTML='<button class="chapter" data-act="fold" data-key="'+i+'"><span class="node"></span><h2>'+tr(name)+'</h2><span class="dates">'+tr(time)+'</span><span class="right"><span></span>'+icon('down')+'</span></button><div class="entries"></div>';
+   group.innerHTML='<h2><button class="chapter" data-act="fold" data-key="'+i+'"><span class="name">'+tr(name)+'</span><span class="dates">'+tr(time)+'</span><span class="right"><span></span>'+icon('down')+'</span></button></h2><div class="entries"></div>';
    const later=[...root.children].find(g=>Number(g.id.slice(2))>i);
    root.insertBefore(group,later||null);
   }
   const all=list.filter(r=>r.era===i),shut=closed.has(i),entries=group.lastElementChild;
   group.classList.toggle('closed',shut);
-  group.firstElementChild.setAttribute('aria-expanded',!shut);
+  group.querySelector('.chapter').setAttribute('aria-expanded',!shut);
   entries.hidden=shut;
   group.querySelector('.right span').textContent=watched(all)+' / '+all.length;
   if(!entries.childElementCount){entries.innerHTML=items.map(rowHTML).join('');return}
@@ -387,7 +389,7 @@ function renderRows(shown,list,changed){
 function seriesButton(options,fromFilters=false){
  const chosen=options.mode==='custom'?selectedFor(options):[];
  const label=chosen.length?tr('Edytuj wybór (')+chosen.length+')':tr('Wybierz seriale');
- return '<button class="chooseSeries" data-act="'+(fromFilters?'filterSeries':'pickSeries')+'" aria-haspopup="dialog">'+icon('tv')+label+'</button>';
+ return '<button class="chooseSeries" data-act="'+(fromFilters?'filterSeries':'pickSeries')+'" aria-haspopup="dialog">'+label+'</button>';
 }
 function render(changed){
  const variant=document.documentElement.lang+'-'+data.region;
@@ -494,9 +496,9 @@ function detail(id){
 }
 function chooseChapter(){
  const list=population();
- panel(tr('Wybierz etap'),chapters.map(([name],i)=>{
+ panel(tr('Wybierz etap'),chapters.map(([name,time],i)=>{
   const a=list.filter(r=>r.era===i);
-  return a.length?'<button class="compact" data-act="jump" data-key="'+i+'">'+tr(name)+'<small>'+watched(a)+' / '+a.length+'</small>'+icon('right')+'</button>':'';
+  return a.length?'<button class="compact" data-act="jump" data-key="'+i+'"><span>'+tr(name)+'<em>'+tr(time)+'</em></span><small>'+watched(a)+' / '+a.length+'</small>'+icon('right')+'</button>':'';
  }).join(''));
 }
 let picker;
@@ -601,7 +603,7 @@ function filters(keep=false){
 }
 function sources(){
  const refGroup=(title,keys)=>'<h3>'+title+'</h3>'+keys.split(' ').map(refLink).join('');
- panel(tr('Źródła i metodologia'),tr('<div class="subhead">Stan na 1 stycznia 2027</div><p>Punktem wyjścia jest kolejność fabularna Disney+. Przy tytule widzisz rok premiery filmu lub pierwszego odcinka danego bloku. Ikona kalendarza oznacza czas akcji. Liczymy główną historię, pomijając krótkie retrospekcje.</p>')+
+ panel(tr('Źródła i metodologia'),tr('<div class="subhead">Stan na 1 stycznia 2027</div><p>Punktem wyjścia jest kolejność fabularna Disney+. Przy tytule widzisz rok premiery filmu lub pierwszego odcinka danego bloku. Osobno podajemy czas akcji. Liczymy główną historię, pomijając krótkie retrospekcje.</p>')+
  tr('<h3>Gdzie kolejność jest umowna?</h3><p>Opcjonalne seriale Marvel Television są wplecione między filmy według powiązań fabularnych. Ze względu na ich fabułę Iron Man 3 trafia przed pilot Agentów, choć Disney+ i książka DK umieszczają go po Thor: The Dark World. Krótki Agent Carter zamyka oba sezony. I Am Groot dzielimy po pierwszym odcinku.</p>')+
  tr('<p>Osobne światy Sony i mutantów są pogrupowane tam, gdzie pomagają zrozumieć kolejne historie. Oznaczenia „ok.” wskazują przybliżony rok. Brand New Day oraz VisionQuest rozgrywają się mniej więcej równolegle. Ich kolejność odpowiada premierom.</p>')+
  tr('<h3>Jak oglądać filmy Foxa?</h3><p>Przed Deadpool & Wolverine znajdziesz trzy filmy Fantastic Four oraz trzynaście z cyklu X-Men. Oba cykle możesz wyłączyć osobno w filtrach. To proponowana kolejność oglądania osobnych światów. Zmiana roku w Days of Future Past rozpoczyna nową wersję historii mutantów. Logan trafia przed Deadpool 2, żeby uniknąć spoilera.</p>')+
@@ -672,7 +674,6 @@ $('#state').addEventListener('change',e=>{
 $('#query').addEventListener('input',e=>{query=e.target.value;closed.clear();render();toList()});
 function scrollState(){
  $('#top').hidden=scrollY<550;
- $('#sticky').classList.toggle('floating',scrollY>0&&$('#sticky').getBoundingClientRect().top<=0);
 }
 window.addEventListener('scroll',scrollState,{passive:true});
 window.addEventListener('storage',e=>{
@@ -688,7 +689,7 @@ modal.addEventListener('click',e=>{
  }
  outsideDown=false;
 });
-function toList(){const top=$('.hero').offsetTop+$('.hero').offsetHeight;if(scrollY>top)window.scrollTo(0,top)}
+function toList(){const head=$('.listHead'),top=head.offsetTop+head.offsetHeight;if(scrollY>top)window.scrollTo(0,top)}
 document.addEventListener('click',ev=>{
  const el=ev.target.closest('[data-act]');if(!el)return;
  ev.preventDefault();
@@ -794,7 +795,7 @@ function languageNavigation(){
   if(!id||!ui[id])return;
   statics.push(()=>{node[field]=original.replace(original.trim(),tr(id))});
  }
- for(const element of $$('header, .hero, .toolbar, #warn, #rows, footer, #top')){
+ for(const element of $$('header, .hero, .listHead, .toolbar, #warn, #rows, footer, #top')){
   const walker=document.createTreeWalker(element,NodeFilter.SHOW_TEXT);
   if(element.id!=='rows')while(walker.nextNode()){
    if(!walker.currentNode.parentElement.closest('.langMenu,h1,#upcoming,#score'))remember(walker.currentNode,'nodeValue');
@@ -861,8 +862,8 @@ function languageNavigation(){
    else link.removeAttribute('aria-current');
   }
   const page=pages[lang];
-  $('.guide h2').textContent=page.heading;
-  $$('.guide p').forEach((el,i)=>el.textContent=page.guide[i]);
+  $('.guide h2').textContent=page.heading;$('.guide>p').textContent=page.lead;
+  $$('.guide article').forEach((el,i)=>{[el.firstChild.textContent,el.lastChild.textContent]=page.guide[i]});
   $$('footer a[data-legal]').forEach(a=>{a.setAttribute('href',legalLinks()[a.dataset.legal]);a.hreflang=lang==='pl'?'pl':'en'});
   for(const r of catalog)r.search=simplify([fullName(r),r.pl,r.year,r.period,tr(r.period),tr(r.type),tracks[r.track],r.season?'S'+r.season:'',r.type].join(' '));
   $('#toast').hidden=true;
