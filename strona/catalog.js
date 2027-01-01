@@ -1,13 +1,15 @@
 // Each line is a watchable unit. A range like 1:8-16 means season 1, episodes 8 through 16.
 // Stable identifiers keep progress independent of the order and translations.
 // Saga and phase names follow Marvel Studios and Disney+ and stay in English in every language.
-// The story order crosses phases, so Phase Four and Phase Five return after the Sony and Fox films.
+// The story order crosses phases, so Phase Four, Phase Five and Sony sections repeat. No Way Home is an MCU film between Sony films.
 const chapters = [
  ['The Infinity Saga: Phase One','Do 2012 roku'],
  ['The Infinity Saga: Phase Two','2013–2015'],
  ['The Infinity Saga: Phase Three','2015–2023'],
  ['The Multiverse Saga: Phase Four','2023–2024'],
- ['Sony Pictures: Spider-Man','Premiery 2002–2026'],
+ ['Sony Pictures: Spider-Man','Premiery 2002–2021'],
+ ['The Multiverse Saga: Phase Four','2024'],
+ ['Sony Pictures: Spider-Man','Premiery 2018–2026'],
  ['The Multiverse Saga: Phase Four','2024–2025'],
  ['The Multiverse Saga: Phase Five','2026'],
  ['20th Century Fox: X-Men, Fantastic Four','Po 2. sezonie Loki'],
@@ -16,7 +18,7 @@ const chapters = [
  ['Archiwum Spider-Mana','Seriale z lat 1967–2020']
 ];
 // Marvel Studios films placed by story date inside a section of another phase.
-const filmPhases={marvel:'Phase Three',guardians2:'Phase Three',widow:'Phase Four',far:'Phase Three',no:'Phase Four',dead3:'Phase Five'};
+const filmPhases={marvel:'Phase Three',guardians2:'Phase Three',widow:'Phase Four',far:'Phase Three',dead3:'Phase Five'};
 const tracks={
  f:'X-Men · 20th Century Fox',q:'Fantastic Four · 20th Century Fox',y:'X-Men · Seriale FOX i FX',
  m:'MCU', d:'Marvel Studios · Disney+', n:'Netflix · The Defenders Saga', t:'Marvel Television', s:'Spider-Man i Sony', x:'Inne uniwersum', b:'Materiał dodatkowy', a:'Archiwum Spider-Mana'
@@ -118,8 +120,10 @@ amazing|The Amazing Spider-Man|2012|136|Świat Webba|s|Po trylogii Maguire’a z
 amazing2|The Amazing Spider-Man 2|2014|142|Świat Webba|s|To dalszy ciąg historii Petera i Gwen z pierwszej części. Obejrzyj go przed No Way Home.|Niesamowity Spider-Man 2 Andrew Garfield Peter Parker Marc Webb|spider
 venom|Venom|2018|112|Świat Sony|s|Tu zaczyna się osobna trylogia Eddiego Brocka. Możesz potraktować ją jako dodatek, bo tylko częściowo dotyka MCU.|Spider-Man Eddie Brock Tom Hardy|sony
 venom2|Venom: Let There Be Carnage|2021|97|Świat Sony|s|Idzie tuż przed No Way Home, z którym łączy go scena w napisach. Zostań do niej.|Venom 2 Carnage Spider-Man Eddie Brock Tom Hardy|sony
+#5
 no|Spider-Man: No Way Home|2021|148|2024|m|Wracasz do głównej historii MCU, w 2024 roku, zaraz po Far From Home. Akcja trwa od lata do końca roku.|Spider-Man Bez drogi do domu Tom Holland Peter Parker|spider
 bugle2|The Daily Bugle|2021|2:19|Po No Way Home|b|Materiały z kampanii No Way Home dotyczą różnych momentów fabuły, więc najbezpieczniej obejrzeć je po filmie.|Spider-Man J Jonah Jameson|bugle|no
+#6
 venom3|Venom: The Last Dance|2024|110|Świat Sony|s|Kończy trylogię Eddiego Brocka i podejmuje sceny z napisów Let There Be Carnage i No Way Home. Obejrzyj go po obu filmach.|Venom 3 Ostatni taniec Spider-Man Eddie Brock Tom Hardy|sony
 morbius|Morbius|2022|104|Świat Sony|s|To osobna historia ze świata Sony, ale scena w napisach zakłada, że znasz No Way Home. Obejrzyj po nim.|Spider-Man|sony
 bugle3|The Daily Bugle|2022|3:4|Po Morbius|b|Cztery internetowe materiały towarzyszą Morbiusowi i pochodzą z innego świata niż pierwsze dwa sezony.|Spider-Man Morbius|bugle|morbius
@@ -131,7 +135,7 @@ within|The Spider Within: A Spider-Verse Story|2023|k8|Spider-Verse|s|To krótka
 miles2|Spider-Man: Across the Spider-Verse|2023|140|Spider-Verse|s|Drugi film o Milesie i Gwen, więc najpierw obejrzyj Into the Spider-Verse. Starsze seriale są opcjonalne.|Spider-Man Poprzez multiwersum Miles Morales Gwen|spider
 spidey|Your Friendly Neighborhood Spider-Man|2025|1:10|Inny świat|x|Serial Marvel Animation ma własny świat, osobny od Homecoming, i pokazuje inne szkolne lata Petera.|Spider-Man Przyjazny pająk z sąsiedztwa Peter Parker Disney+|animation
 noir|Spider-Noir|2026|1:8|Inne lata 30.|s|To osobny Nowy Jork z lat 30., z Nicolasem Cage’em. Wersje czarno-biała i kolorowa opowiadają tę samą historię.|Spider-Man Prime Video|noir
-#5
+#7
 strange2|Doctor Strange in the Multiverse of Madness|2022|126|Po No Way Home|m|Obejrzyj po WandaVision i po wydarzeniach z No Way Home. Warto też znać pierwszy sezon What If…?|Doktor Strange w multiwersum obłędu|dates
 hawk|Hawkeye|2021|1:6|Grudzień 2024|d|Akcja dzieje się w grudniu 2024, rok po Endgame, w świątecznym Nowym Jorku. Najpierw obejrzyj Black Widow razem ze sceną po napisach. Przyda się też serial Daredevil.|Clint Barton Kate Bishop|dates
 moon|Moon Knight|2022|1:6|2025|d|Samodzielna historia z początku kolejnego roku, między Hawkeye a Wakanda Forever.|Księżycowy Rycerz|timeline
@@ -143,14 +147,14 @@ thor4|Thor: Love and Thunder|2022|119|ok. 2025|m|Dzieje się po Endgame, około 
 heart|Ironheart|2025|1:6|2025|d|Riri Williams wraca do Chicago mniej więcej pół roku po Wakanda Forever. Serial wyszedł znacznie później, ale fabularnie jest tutaj.|Riri Williams|dates
 wolf|Werewolf by Night|2022|p55|Data nieznana|d|To samodzielna opowieść grozy. Dokładnej daty nie znamy, więc miejsce wynika z kolejności na Disney+. Wersja In Color to ta sama historia.|Wilkołak nocą|dates
 holiday|The Guardians of the Galaxy Holiday Special|2022|p45|Grudzień 2025|d|Świąteczna historia z grudnia 2025, po Love and Thunder. Obejrzyj ją przed Guardians of the Galaxy Vol. 3.|Strażnicy Galaktyki Coraz bliżej święta|dates
-#6
+#8
 ant3|Ant-Man and the Wasp: Quantumania|2023|125|2026|m|Akcja toczy się w 2026 roku, po Endgame, z rodziną Langa. Scena w napisach łączy się z drugim sezonem Loki.|Ant-Man i Osa Kwantomania|timeline
 guardians3|Guardians of the Galaxy Vol. 3|2023|150|ok. 2026|m|Obejrzyj po świątecznym odcinku specjalnym, bo wracasz do głównej historii Strażników. Akcja dzieje się około 2026 roku.|Strażnicy Galaktyki Volume 3|timeline
 secret|Secret Invasion|2023|1:6|ok. 2026|d|Nick Fury znów spotyka Skrullów wiele lat po Captain Marvel, około 2026 roku. Obejrzyj przed kolejnym filmem z Carol Danvers.|Tajna inwazja|dates
 marvels|The Marvels|2023|105|2026|m|Tu spotykają się historie Captain Marvel, WandaVision i Ms. Marvel. Film idzie po Secret Invasion.|Marvels|dates
 loki2|Loki|2023|2:6|Poza czasem|d|Dla Lokiego to dalszy ciąg tuż po finale pierwszego sezonu. W zestawieniu idzie po Quantumania i The Marvels, zgodnie z kolejnością Disney+.||timeline
 what2|What If…?|2023|2:9|Multiwersum|d|Drugi sezon wraca do multiwersum i pokazuje kolejne warianty, po finale pierwszego sezonu. Jego miejsce wśród filmów wynika z kolejności na Disney+.|A gdyby|timeline
-#7
+#9
 xmen|X-Men ’97|2024|1:10|Inny 1997|x|To ciąg dalszy animowanego X-Men z 1992 roku, w innym 1997. Historia jest osobna, niezależna od filmowych mutantów.|X-Men 97 Disney+|xmen
 xmen2|X-Men ’97|2026|2:9|Różne epoki|x|Drugi sezon podejmuje historię od finału pierwszego, więc najpierw obejrzyj ten pierwszy. Ten świat nie wyznacza dat w MCU.|X-Men 97 Disney+|xmen
 four05|Fantastic Four|2005|106|Świat Foxa · 2005|q|Tu zaczyna się historia drużyny Foxa, od wyprawy na stację kosmiczną. Johnny’ego Storma gra tu Chris Evans, więc obejrzyj film przed Deadpool & Wolverine, żeby rozpoznać tę obsadę.|Fantastyczna Czwórka Fantastyczna 4 Tim Story Johnny Storm Chris Evans|four
@@ -175,13 +179,13 @@ legion3|Legion|2019|3:8|Po 2. sezonie|y|Trzeci sezon idzie po drugim i zamyka hi
 gifted|The Gifted|2017|1:13|Osobny świat|y|To osobny świat, w którym X-Men zniknęli. Śledzisz w nim rodzinę Struckerów, a oba sezony tworzą osobną historię.|Naznaczeni Strucker mutanci|gifted
 gifted2|The Gifted|2018|2:16|Po 1. sezonie|y|Ten sezon idzie zaraz po pierwszym. To drugi i ostatni sezon, a rozwija konflikt wewnątrz społeczności mutantów.|Naznaczeni Strucker mutanci|gifted
 dead3|Deadpool & Wolverine|2024|128|Inny 2024|m|Historia Wade’a dociera tu do innego 2024 roku. Warto wcześniej znać filmy Foxa, Logan i drugi sezon Loki.|Deadpool 3 i Wolverine|dates
-#8
+#10
 agatha|Agatha All Along|2024|1:9|2026|d|Mija mniej więcej trzy lata od WandaVision, więc wracasz do Westview. Obejrzyj po drugim filmie o Doktorze Strange’u, a przed VisionQuest.|To zawsze Agatha|vision
 what3|What If…?|2024|3:8|Multiwersum|d|Tu kończy się antologia, więc najlepiej znać dwa poprzednie sezony. Poszczególne opowieści są samodzielne.|A gdyby|timeline
 born|Daredevil: Born Again|2025|1:9|2026–2027|d|To powrót Matta, więc najpierw obejrzyj Daredevil z Netflixa, The Defenders, Hawkeye i Echo. Po prologu akcja przeskakuje o rok.|Daredevil Odrodzenie Matt Murdock|born
 cap4|Captain America: Brave New World|2025|118|2027|m|Historia Sama toczy się dalej po The Falcon and the Winter Soldier. Przyda się też znajomość The Incredible Hulk.|Kapitan Ameryka Nowy wspaniały świat|dates
 thunder|Thunderbolts*|2025|127|2027|m|Film idzie zaraz po Brave New World. Przydadzą się też Black Widow, The Falcon and the Winter Soldier i Ant-Man and the Wasp. Scena po napisach wybiega w przyszłość.|Nowi Avengers The New Avengers|dates
-#9
+#11
 fantastic|The Fantastic Four: First Steps|2025|115|Inny 1964|m|Akcja toczy się w retrofuturystycznych latach 60. na Ziemi-828, osobno od filmów Foxa. Najlepiej obejrzeć go tutaj, po Thunderbolts* i przed Doomsday.|Fantastyczna Czwórka Fantastyczna 4 Pierwsze kroki|dates
 wonder|Wonder Man|2026|1:8|2025–2027|d|Historia Simona Williamsa obejmuje dłuższy okres, więc dokładne miejsce jest przybliżone. To dobry moment, żeby przypomnieć sobie All Hail the King.|Simon Williams|dates
 born2|Daredevil: Born Again|2026|2:8|ok. 2027|d|Akcja toczy się około pół roku po poprzednim sezonie. W tym samym czasie w Nowym Jorku toczy się nowa historia Punishera.|Daredevil Odrodzenie Matt Murdock|born
@@ -217,7 +221,7 @@ function makeCatalog(){
   rows.push({id,title,year,period,track,note,pl,ref,pic,season,part,start,end,minutes,type,era,count:end-start+1,num:rows.length+1});
  }
  rawCatalog.trim().split('\n').forEach(l=>{if(l.startsWith('#'))era=+l.slice(1);else insert(l)});
- era=10;
+ era=12;
  for(const [key,title,years,counts,note] of archive){
   const extra=key==='japan'?'Supaidāman Toei':key==='ultimate'?'Mega Spider-Man':'';
   if(key==='parker')insert('origin|Marvel’s Spider-Man: Origin Shorts|2017|1:6|Disney XD|a|Sześć krótkich historii poprzedza pierwszy sezon Marvel’s Spider-Man, więc obejrzyj je przed nim.||archive|parker');
