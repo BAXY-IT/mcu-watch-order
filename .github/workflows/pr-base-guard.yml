@@ -6,12 +6,12 @@ name: PR base guard
 # GitHub nie ma natywnej reguly na branch zrodlowy PR-a, wiec robi to check,
 # ktory ruleset organizacji "Require base guard on main" oznacza jako wymagany.
 #
-# pull_request_target, nie pull_request: definicja workflow jest czytana z brancha
-# DOMYSLNEGO repo (od 12.2025 GitHub nie bierze jej z bazowego ani z PR-a), wiec nie da sie
-# jej podmienic na feature branchu, zeby przepuscic PR.
-# Bezpieczne, bo nie robimy checkoutu ani nie uruchamiamy kodu z PR-a - tylko metadane.
+# pull_request, nie pull_request_target jak w prywatnych repo organizacji: GitHub domyslnie
+# blokuje pull_request_target w repozytoriach publicznych (startup failure bez polityki Actions).
+# Kompromis: definicja workflow pochodzi z PR-a, wiec PR moze ja zmienic. Kazda zmiana
+# tego pliku wymaga dlatego uwaznej recenzji. Nie robimy checkoutu, czytamy tylko metadane.
 on:
-  pull_request_target:
+  pull_request:
     # 'edited' jest konieczne: zmiana brancha bazowego juz otwartego PR-a
     # wyzwala wylacznie ten typ zdarzenia.
     types: [opened, reopened, synchronize, edited]
