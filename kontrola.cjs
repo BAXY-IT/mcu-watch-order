@@ -131,6 +131,8 @@ assert(!vodFor(find('nineties2')).links.length);
 assert.equal(vodFor(find('shield4-b')).links[0][2],vodFor(find('shield')).links[0][2]);
 assert.notEqual(vodFor(find('four05')).links[0][2],vodFor(find('four15')).links[0][2]);
 assert.notEqual(vodFor(find('cap')).links[0][2],vodFor(find('carter')).links[0][2]);
+// Skrót przy tytule ma ▶ w każdym kraju, także gdy znamy tylko kartę tytułu (card).
+assert(code('app.js').includes("quick?icon('play')+esc("),'ikona play przy każdym skrócie VOD');
 assert(!/justwatch\.com|themoviedb|\.webp\b|amzn1\.dv\.gti/.test(code('catalog.js')+code('regional.js')+code('app.js')+code('i18n.js')));
 // The same timeline is available in all four languages. The VOD region is independent.
 const bundle=vm.runInNewContext(['catalog.js','regional.js','i18n.js'].map(code).join('\n')+';({catalog,markets,vodFor,localCards,languages,pages,ui,noteTranslations,translate})');
