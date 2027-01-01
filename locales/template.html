@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#0b0c0f">
+<meta name="theme-color" content="#08080a">
 <title>Plan seansów • Nieoficjalna chronologia MCU</title>
 <meta name="description" content="Oglądaj filmy i seriale Marvela w kolejności wydarzeń. Zaznaczaj odcinki, śledź postęp maratonu i porównaj ekranizacje z komiksami.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -23,35 +23,39 @@
  <div class="wrap top">
   <a class="brand" href="#" aria-label="Plan seansów – początek" data-act="home"><img alt="" src="icon.svg" width="36" height="36">Plan seansów</a>
   <nav aria-label="Główne">
-   <button data-act="home" class="selected" id="home"><i data-i="timeline"></i>Oś czasu</button>
-   <button data-act="saved" id="saved"><i data-i="bookmark"></i>Zapisane<span id="savedCount"></span></button>
-   <button data-act="comics"><i data-i="book"></i>Komiksy</button>
+   <button data-act="home" class="selected" id="home">Oś czasu</button>
+   <button data-act="saved" id="saved">Zapisane<span id="savedCount"></span></button>
+   <button data-act="comics">Komiksy</button>
   </nav>
   <div class="tools">
-   <button data-act="sources"><i data-i="library"></i>Źródła</button>
-   <span class="divider"></span>
+   <button data-act="sources">Źródła</button>
    <button data-act="settings" title="Ustawienia i kopia postępu" aria-label="Ustawienia i kopia postępu"><i data-i="gear"></i></button>
    <button data-act="menu" class="mobile" aria-label="Menu"><i data-i="menu"></i></button>
   </div>
  </div>
 </header>
 <main>
- <section class="hero">
+ <section class="hero" aria-labelledby="heading">
   <div class="art"></div>
   <div class="wrap intro">
-   <div class="fanLabel">Nieoficjalny przewodnik fanowski</div>
-   <h1 id="heading">Chronologia <span>MCU</span></h1>
-   <div class="stats">
-    <div><span id="progressLabel">Twój postęp</span><span id="score"></span></div>
-    <div role="progressbar" aria-label="Postęp oglądania" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" class="bar"><span></span></div>
-   </div>
+   <button id="upcoming" data-act="next" hidden></button>
    <div class="actions">
     <button class="primary" data-act="next" id="next"></button>
-    <button class="outline" data-act="chapters"><i data-i="layers"></i>Wybierz etap<i data-i="down"></i></button>
+    <button class="outline" data-act="chapters">Wybierz etap<i data-i="down"></i></button>
+    <button data-act="install" id="install" hidden>Dodaj do ekranu głównego</button>
    </div>
-   <button data-act="install" id="install" hidden><i data-i="save"></i>Dodaj do ekranu głównego</button>
   </div>
  </section>
+ <div class="wrap listHead">
+  <div>
+   <h1 id="heading">Chronologia <span>MCU</span></h1>
+   <p class="fanLabel">Nieoficjalny przewodnik fanowski</p>
+  </div>
+  <div class="stats">
+   <div><span id="progressLabel">Twój postęp</span><span id="score"></span></div>
+   <div role="progressbar" aria-label="Postęp oglądania" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" class="bar"><span></span></div>
+  </div>
+ </div>
  <div class="sticky" id="sticky">
   <div class="wrap toolbar">
    <div class="tabs" role="group" aria-label="Stan oglądania">
@@ -61,7 +65,7 @@
    </div>
    <div class="find">
     <label class="search"><i data-i="search"></i><input placeholder="Szukaj tytułu…" aria-label="Szukaj tytułu" id="query" type="search" autocomplete="off" maxlength="120"><button hidden data-act="clear" aria-label="Wyczyść wyszukiwanie"><i data-i="close"></i></button></label>
-    <button class="outline" data-act="filter" id="filter"><i data-i="sliders"></i>Filtry<span hidden></span></button>
+    <button class="outline" data-act="filter" id="filter">Filtry<span hidden></span></button>
     <div class="views" role="group" aria-label="Układ">
      <button data-act="view" data-key="list" aria-label="Lista" title="Lista"><i data-i="list"></i></button>
      <button data-act="view" data-key="grid" aria-label="Siatka" title="Siatka"><i data-i="grid"></i></button>
