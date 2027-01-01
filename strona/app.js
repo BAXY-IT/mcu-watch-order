@@ -148,7 +148,7 @@ function vodAnchor(r,offer,quick=false){
  const note=tr(subtitle||vodAccess[kind]);
  const label=service+' · '+note+' · '+fullName(r)+tr(' (nowa karta)');
  const subline=(['stream','addon','free'].includes(kind)&&!subtitle)?'':'<small>'+esc(note)+'</small>';
- const text=quick?(kind==='card'?'<span aria-hidden="true">↗</span>':icon('play'))+esc(tr(kind==='stream'||kind==='card'?service:subtitle||service)):
+ const text=quick?icon('play')+esc(tr(kind==='stream'||kind==='card'?service:subtitle||service)):
   '<span><strong>'+esc(service)+'</strong>'+subline+'</span><span class="vodOut" aria-hidden="true">↗</span>';
  return '<a class="'+(quick?'vodPlay':'vodLink')+'" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(label)+'" title="'+esc(label)+'">'+text+'</a>';
 }
