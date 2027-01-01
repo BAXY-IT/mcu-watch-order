@@ -90,7 +90,10 @@ assert(main.filter(r=>['f','q'].includes(r.track)).every(r=>r.num<find('dead3').
 const app=code('app.js');
 // Nagłówki etapów to oficjalne nazwy sag i faz, a ich układ nie zmienia kolejności oglądania.
 for(const [name] of chapters)assert(/^The Infinity Saga: Phase (One|Two|Three)$|^The Multiverse Saga: Phase (Four|Five|Six)$|^Sony Pictures: |^20th Century Fox: |^Archiwum Spider-Mana$/.test(name),name);
-for(const [id,phase] of [['cap','One'],['av','One'],['ultron','Two'],['civil','Three'],['end','Three'],['eternals','Four'],['strange2','Four'],['marvels','Five'],['thunder','Five'],['fantastic','Six'],['doom','Six']])assert(chapters[find(id).era][0].endsWith('Phase '+phase),id);
+for(const [id,phase] of [['cap','One'],['av','One'],['ultron','Two'],['civil','Three'],['end','Three'],['eternals','Four'],['no','Four'],['strange2','Four'],['marvels','Five'],['thunder','Five'],['fantastic','Six'],['doom','Six']])assert(chapters[find(id).era][0].endsWith('Phase '+phase),id);
+// No Way Home jest filmem MCU, więc przerywa sekcję Sony bez zmiany kolejności oglądania.
+assert.equal(['venom2','no','bugle2','venom3','noir','strange2'].map(id=>chapters[find(id).era][0].split(': ')[1]).join(),'Spider-Man,Phase Four,Phase Four,Spider-Man,Spider-Man,Phase Four');
+assert(find('venom2').num+1===find('no').num&&find('no').num<find('venom3').num);
 const vmData=vm.runInNewContext(code('catalog.js')+code('i18n.js')+app.slice(app.indexOf('const simplify='),app.indexOf('const storeKey='))+';({validate,empty,collections,deviceLang,deviceRegion})');
 const old=vmData.validate({seen:['logan:1','shield:1'],saved:['fxdays','shield'],mode:'skip'});
 assert.equal(old.seen.join(','),'logan:1,shield:1');
