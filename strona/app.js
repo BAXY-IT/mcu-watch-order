@@ -96,7 +96,8 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$(
 addEventListener('appinstalled',()=>{installPrompt=null;$('#install').hidden=true});
 if(appleTouch&&!installed())$('#install').hidden=false;
 function install(){
- if(installPrompt){installPrompt.prompt();return}
+ // The prompt event works once. The browser sends a new one if the page can still be installed.
+ if(installPrompt){const ask=installPrompt;installPrompt=null;$('#install').hidden=true;ask.prompt().catch(()=>{});return}
  panel(tr('Dodaj do ekranu głównego'),tr('<ol class="steps"><li>Otwórz tę stronę w Safari.</li><li>Stuknij Udostępnij, czyli kwadrat ze strzałką w górę. W nowszych wersjach Safari ten przycisk jest schowany pod „···”.</li><li>Wybierz „Do ekranu początkowego”.</li><li>Stuknij „Dodaj”.</li></ol><p>Plan seansów otworzy się potem z ikony, na pełnym ekranie, jak aplikacja. W przeglądarkach wbudowanych w inne aplikacje, na przykład w Messengerze lub Instagramie, tej opcji nie ma.</p><p>Wersja z ekranu głównego ma osobną pamięć. Postęp zapisany w przeglądarce przeniesiesz kopią z ustawień.</p>'));
 }
 const legalLinks=()=>lang==='pl'?['regulamin/','polityka-prywatnosci/']:['en/terms/','en/privacy/'];
