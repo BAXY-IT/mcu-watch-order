@@ -88,6 +88,9 @@ assert(custom([],false,['f','q']).includes(find('dead3')));
 assert(custom([],false,['f','q']).includes(find('fantastic')));
 assert(main.filter(r=>['f','q'].includes(r.track)).every(r=>r.num<find('dead3').num));
 const app=code('app.js');
+// Nagłówki etapów to oficjalne nazwy sag i faz, a ich układ nie zmienia kolejności oglądania.
+for(const [name] of chapters)assert(/^The Infinity Saga: Phase (One|Two|Three)$|^The Multiverse Saga: Phase (Four|Five|Six)$|^Sony Pictures: |^20th Century Fox: |^Archiwum Spider-Mana$/.test(name),name);
+for(const [id,phase] of [['cap','One'],['av','One'],['ultron','Two'],['civil','Three'],['end','Three'],['eternals','Four'],['strange2','Four'],['marvels','Five'],['thunder','Five'],['fantastic','Six'],['doom','Six']])assert(chapters[find(id).era][0].endsWith('Phase '+phase),id);
 const vmData=vm.runInNewContext(code('catalog.js')+code('i18n.js')+app.slice(app.indexOf('const simplify='),app.indexOf('const storeKey='))+';({validate,empty,collections,deviceLang,deviceRegion})');
 const old=vmData.validate({seen:['logan:1','shield:1'],saved:['fxdays','shield'],mode:'skip'});
 assert.equal(old.seen.join(','),'logan:1,shield:1');
@@ -149,6 +152,9 @@ for(const language of bundle.languages){
  assert(html.includes('<html lang="'+language+'">'));
  assert(html.includes('<title>'+page.title+'</title>'));
  assert(html.includes('<meta name="description" content="'+page.description+'">'));
+ // Opis pod listą jest w statycznym HTML-u, a tytuł i opis mieszczą się w wyniku Google.
+ assert(page.title.length<=60&&page.description.length<=155,language);
+ for(const text of [page.heading,page.lead,...page.guide.flat()])assert(html.includes('>'+text.replaceAll('&','&amp;')+'<'),text);
  assert(html.includes('property="og:locale" content="'+page.locale+'"'));
  assert(html.includes('name="twitter:title"')&&html.includes('property="og:description"'));
  assert(html.includes('name="robots" content="'+(true?'index,follow':'noindex,nofollow')));

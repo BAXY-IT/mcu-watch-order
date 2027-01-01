@@ -33,7 +33,7 @@ for(const code of languages){
   '<meta name="twitter:card" content="'+(pub?'summary_large_image':'summary')+'">',
   '<meta name="twitter:title" content="'+esc(d.title)+'">',
   '<meta name="twitter:description" content="'+esc(d.description)+'">',
-  '<noscript><style>header nav,.tools button,.tools .divider,.sticky,.hero .stats,.hero .actions,footer button{display:none!important}.tools{margin-left:auto}.hero .intro{padding-bottom:30px}</style></noscript>',
+  '<noscript><style>header nav,.tools button,.sticky,.stats,.hero .actions,footer button{display:none!important}.hero{min-height:0!important}.hero .intro{padding:76px 0 0!important}</style></noscript>',
   '<!-- PAGE-URLS -->',
   '<script type="application/ld+json">'+script(structured)+'</script>'
  ].join('\n');
@@ -42,15 +42,15 @@ for(const code of languages){
  const order=chapters.map(([name,time],i)=>{
   const items=main.filter(r=>r.era===i);
   if(!items.length)return '';
-  return '<section><h2>'+esc(t(name))+'</h2><ol start="'+(main.indexOf(items[0])+1)+'">'+items.map(r=>'<li>'+esc(display(r))+'</li>').join('')+'</ol></section>';
+  return '<section><h2>'+esc(t(name))+' <small>'+esc(t(time))+'</small></h2><ol start="'+(main.indexOf(items[0])+1)+'">'+items.map(r=>'<li>'+esc(display(r))+'</li>').join('')+'</ol></section>';
  }).join('\n');
- const guide='<section class="guide"><h2>'+esc(d.heading)+'</h2><p>'+esc(d.guide[0])+'</p><p>'+esc(d.guide[1])+'</p></section>';
+ const guide='<section class="guide"><h2>'+esc(d.heading)+'</h2><p>'+esc(d.lead)+'</p><div>'+d.guide.map(([q,a])=>'<article><h3>'+esc(q)+'</h3><p>'+esc(a)+'</p></article>').join('')+'</div></section>';
  const sub=s=>s.trim()?s.replace(s.trim(),esc(t(s.trim()))):s;
  let html=template.replace('lang="pl"','lang="'+code+'"').replace(/<title>.*?<\/title>\n<meta name="description"[^>]+>/,head);
  let [before,body]=html.split('<body>');
  body=body.replace(/(aria-label|placeholder|title)="([^"]+)"/g,(_,a,v)=>a+'="'+esc(t(v))+'"')
   .replace(/>([^<>]+)</g,(_,s)=>'>'+sub(s)+'<')
-  .replace(/<h1 id="heading">.*?<\/h1>/,'<h1 id="heading">'+t('Chronologia <span>MCU</span>')+'</h1>\n   <button id="upcoming" data-act="next" hidden></button>')
+  .replace(/<h1 id="heading">.*?<\/h1>/,'<h1 id="heading">'+t('Chronologia <span>MCU</span>')+'</h1>')
   .replace('<div class="tools">','<div class="tools">'+picker)
   .replace(/data-legal="(\d)" hreflang="pl" href="[^"]+"/g,(_,i)=>'data-legal="'+i+'" hreflang="'+(code==='pl'?'pl':'en')+'" href="'+legal.paths(code)[i]+'"')
   .replace('<div class="art"></div>','<div class="art" aria-hidden="true"></div>')
@@ -68,7 +68,7 @@ for(const page of pub?legal.pages:[]){
  const t=s=>translate(s,page.lang),home=page.lang==='pl'?'./':page.lang+'/',[terms,privacy]=legal.paths(page.lang);
  const html=['<!doctype html>','<html lang="'+page.lang+'">','<head>','<meta charset="UTF-8">',
   '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
-  '<meta name="referrer" content="no-referrer">','<meta name="theme-color" content="#0b0c0f">',
+  '<meta name="referrer" content="no-referrer">','<meta name="theme-color" content="#08080a">',
   '<base href="'+'../'.repeat(page.path.split('/').length-1)+'">',
   '<title>'+esc(page.title)+'</title>','<meta name="description" content="'+esc(page.description)+'">',
   '<meta name="robots" content="index,follow">','<meta name="color-scheme" content="dark">','<meta name="author" content="BAXY IT">',
