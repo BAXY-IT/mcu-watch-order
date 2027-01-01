@@ -6,6 +6,8 @@ const operator={
  street:'Plac Kaszubski 8/107',
  city:'81-350 Gdynia',
  krs:'0001108913',
+ court:'Sąd Rejonowy Gdańsk-Północ w Gdańsku, VIII Wydział Gospodarczy KRS',
+ capital:{pl:'5 000,00 zł',en:'PLN 5,000.00'},
  nip:'5862406501',
  email:'contact@baxy.it',
  url:'https://baxy.it/',
@@ -21,7 +23,7 @@ const pages=[
  heading:'Regulamin',date:'Obowiązuje od 1 stycznia 2027',
  body:`
 <h2>1. Kto prowadzi serwis</h2>
-<p>Plan seansów („Serwis”) prowadzi ${operator.name} z siedzibą w Gdyni, ${operator.street}, ${operator.city}, wpisana do rejestru przedsiębiorców Krajowego Rejestru Sądowego pod numerem KRS ${operator.krs}, NIP ${operator.nip} („Usługodawca”). Kontakt: ${mail}.</p>
+<p>Plan seansów („Serwis”) prowadzi ${operator.name} z siedzibą w Gdyni, ${operator.street}, ${operator.city}, wpisana do rejestru przedsiębiorców Krajowego Rejestru Sądowego prowadzonego przez ${operator.court}, pod numerem KRS ${operator.krs}, NIP ${operator.nip}, kapitał zakładowy ${operator.capital.pl} („Usługodawca”). Kontakt: ${mail}.</p>
 <h2>2. Czym jest Serwis</h2>
 <p>Serwis to bezpłatny, niezależny przewodnik fanowski. Pokazuje proponowaną kolejność oglądania filmów i seriali, pozwala zaznaczać obejrzane pozycje i prowadzi do kart tytułów w serwisach VOD. Serwis nie udostępnia filmów ani seriali i niczego nie sprzedaje.</p>
 <p>Serwis nie jest powiązany z Marvel, Disney, Sony ani z żadną platformą VOD. Nazwy produkcji, postaci i platform służą wyłącznie do identyfikacji i należą do ich właścicieli, którzy nie są twórcami ani sponsorami przewodnika.</p>
@@ -32,14 +34,14 @@ const pages=[
 <h2>5. Zasady korzystania</h2>
 <p>Z Serwisu należy korzystać zgodnie z prawem i w sposób, który nie zakłóca jego działania. Serwis nie przyjmuje treści od użytkowników, a dostarczanie treści o charakterze bezprawnym jest zabronione.</p>
 <h2>6. Treści i licencje</h2>
-<p>Kod źródłowy Serwisu jest publiczny i dostępny na licencji MIT w <a href="${operator.repo}" rel="noopener noreferrer">repozytorium projektu</a>. Fonty Anton i Inter są udostępniane na licencji SIL Open Font License 1.1. Ilustracje powstały na potrzeby Serwisu z figur geometrycznych i nie przedstawiają kadrów z produkcji.</p>
+<p>Kod źródłowy, teksty i ilustracje Serwisu są publiczne i dostępne na licencji MIT w <a href="${operator.repo}" rel="noopener noreferrer">repozytorium projektu</a>. Fonty Anton i Inter są udostępniane na licencji SIL Open Font License 1.1. Ilustracje powstały na jego potrzeby z figur geometrycznych i nie przedstawiają kadrów z produkcji.</p>
 <h2>7. Rzetelność informacji i odpowiedzialność</h2>
-<p>Kolejność oglądania jest propozycją autorów. Czasy trwania, daty i dostępność tytułów na platformach mają charakter orientacyjny i mogą się zmienić bez naszej wiedzy. O ofercie platformy decydują region, konto i pakiet. Linki zewnętrzne prowadzą do serwisów, na których treść i działanie Usługodawca nie ma wpływu.</p>
-<p>Serwis jest udostępniany bezpłatnie, w takim stanie, w jakim jest. Usługodawca nie gwarantuje nieprzerwanego działania i może zmienić lub zakończyć Serwis. Postęp zapisany w przeglądarce może zostać usunięty przez przeglądarkę lub użytkownika, dlatego warto pobierać kopię w ustawieniach. Postanowienia regulaminu nie ograniczają praw konsumentów wynikających z bezwzględnie obowiązujących przepisów.</p>
+<p>Kolejność oglądania jest propozycją autorów. Czasy trwania, daty i dostępność tytułów na platformach mają charakter orientacyjny i mogą się zmienić bez wiedzy Usługodawcy. O ofercie platformy decydują region, konto i pakiet. Linki zewnętrzne prowadzą do serwisów, na których treść i działanie Usługodawca nie ma wpływu.</p>
+<p>Serwis jest udostępniany bezpłatnie, w stanie, w jakim się znajduje. Usługodawca nie gwarantuje nieprzerwanego działania i może zmienić lub zakończyć Serwis. Postęp zapisany w przeglądarce może zostać usunięty przez przeglądarkę lub użytkownika, dlatego warto pobierać kopię w ustawieniach. Postanowienia regulaminu nie ograniczają praw konsumentów wynikających z bezwzględnie obowiązujących przepisów.</p>
 <h2>8. Reklamacje</h2>
-<p>Uwagi i reklamacje dotyczące działania Serwisu można przesłać na adres ${mail}. Opisz problem i podaj adres do odpowiedzi. Odpowiadamy w ciągu 14 dni od otrzymania zgłoszenia.</p>
+<p>Uwagi i reklamacje dotyczące działania Serwisu można przesłać na adres ${mail}. Opisz problem i podaj adres do odpowiedzi. Usługodawca odpowiada w ciągu 14 dni od otrzymania zgłoszenia.</p>
 <h2>9. Postanowienia końcowe</h2>
-<p>Zasady przetwarzania danych opisuje <a href="polityka-prywatnosci/">Polityka prywatności</a>. Usługodawca może zmienić regulamin z ważnych przyczyn, takich jak zmiana przepisów lub funkcji Serwisu. Nowa wersja obowiązuje od dnia publikacji na tej stronie. W sprawach nieuregulowanych stosuje się prawo polskie.</p>`},
+<p>Zasady przetwarzania danych opisuje <a href="polityka-prywatnosci/">Polityka prywatności</a>. Usługodawca może zmienić regulamin z ważnych przyczyn, takich jak zmiana przepisów lub funkcji Serwisu. Nowa wersja obowiązuje od dnia publikacji na tej stronie. W sprawach nieuregulowanych stosuje się prawo polskie. Nie pozbawia to konsumentów ochrony, jaką dają im bezwzględnie obowiązujące przepisy państwa, w którym mieszkają.</p>`},
 
 {lang:'pl',kind:'privacy',path:'polityka-prywatnosci/',title:'Polityka prywatności i cookies – Plan seansów',
  description:'Plan seansów nie używa plików cookies, analityki ani reklam. Sprawdź, co zapisuje przeglądarka, jakie dane przetwarza hosting i jak się z nami skontaktować.',
@@ -53,10 +55,10 @@ const pages=[
 <li>Dostawca hostingu przetwarza adres IP w dziennikach serwera.</li>
 </ul>
 <h2>1. Administrator danych</h2>
-<p>Administratorem danych jest ${operator.name}, ${operator.street}, ${operator.city}, KRS ${operator.krs}, NIP ${operator.nip}. W sprawach prywatności napisz na adres ${mail}.</p>
+<p>Administratorem danych jest ${operator.name} z siedzibą w Gdyni, ${operator.street}, ${operator.city}, KRS ${operator.krs} (${operator.court}), NIP ${operator.nip}, kapitał zakładowy ${operator.capital.pl}. W sprawach prywatności napisz na adres ${mail}.</p>
 <h2>2. Jakie dane przetwarzamy</h2>
-<p><strong>Dane połączenia.</strong> Serwis działa na GitHub Pages. Dostawca hostingu, GitHub, Inc. (USA), rejestruje adresy IP odwiedzających w celach bezpieczeństwa, niezależnie od tego, czy masz konto w GitHubie. Nie mamy dostępu do tych dzienników i nie łączymy ich z innymi informacjami. Podstawą przetwarzania jest prawnie uzasadniony interes polegający na bezpiecznym udostępnianiu strony (art. 6 ust. 1 lit. f RODO). Dane mogą trafić do Stanów Zjednoczonych na zasadach opisanych w <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">oświadczeniu o prywatności GitHuba</a>.</p>
-<p><strong>Korespondencja.</strong> Gdy do nas piszesz, przetwarzamy Twój adres e-mail i treść wiadomości, aby odpowiedzieć i rozpatrzyć sprawę (art. 6 ust. 1 lit. f RODO). Wiadomości przechowujemy przez czas potrzebny do załatwienia sprawy i przez okres przedawnienia ewentualnych roszczeń.</p>
+<p><strong>Dane połączenia.</strong> Serwis działa na GitHub Pages. Dostawca hostingu, GitHub, Inc. (USA), rejestruje adresy IP odwiedzających w celach bezpieczeństwa, niezależnie od tego, czy masz konto w GitHubie. GitHub robi to we własnym imieniu, jako odrębny administrator tych dzienników. Nie mamy do nich dostępu i nie łączymy ich z innymi informacjami. Zasady tego przetwarzania, w tym przekazywania danych do Stanów Zjednoczonych, opisuje <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">oświadczenie o prywatności GitHuba</a>.</p>
+<p><strong>Korespondencja.</strong> Gdy do nas piszesz, przetwarzamy Twój adres e-mail i treść wiadomości, aby odpowiedzieć i rozpatrzyć sprawę (art. 6 ust. 1 lit. f RODO). Wiadomości obsługuje dostawca poczty elektronicznej, który przetwarza je na nasze zlecenie. Wiadomości przechowujemy przez czas potrzebny do załatwienia sprawy i przez okres przedawnienia ewentualnych roszczeń.</p>
 <p>Nie profilujemy użytkowników i nie podejmujemy wobec nich zautomatyzowanych decyzji.</p>
 <h2>3. Cookies i pamięć przeglądarki</h2>
 <p>Serwis nie zapisuje plików cookies, dlatego nie wyświetla banera zgody.</p>
@@ -75,7 +77,7 @@ const pages=[
  body:`
 <p>This is a translation for convenience. The <a href="regulamin/" hreflang="pl">Polish version</a> is binding.</p>
 <h2>1. Who runs the site</h2>
-<p>Plan seansów (“the Site”) is run by ${operator.name}, ${operator.street}, ${operator.city}, Poland, entered in the Polish National Court Register under KRS number ${operator.krs}, tax ID (NIP) ${operator.nip} (“the Provider”). Contact: ${mail}.</p>
+<p>Plan seansów (“the Site”) is run by ${operator.name}, ${operator.street}, ${operator.city}, Poland, entered in the register of entrepreneurs of the Polish National Court Register kept by the District Court Gdańsk-Północ in Gdańsk, 8th Commercial Division (<span lang="pl">${operator.court}</span>), under KRS number ${operator.krs}, tax ID (NIP) ${operator.nip}, share capital ${operator.capital.en} (“the Provider”). Contact: ${mail}.</p>
 <h2>2. What the Site is</h2>
 <p>The Site is a free, independent fan guide. It suggests a viewing order for movies and series, lets you mark what you have watched and links to title pages on streaming services. The Site does not host films or series and sells nothing.</p>
 <p>The Site is not affiliated with Marvel, Disney, Sony or any streaming service. Titles, character names and service names are used only to identify the productions. They belong to their owners, who neither created nor sponsor this guide.</p>
@@ -86,14 +88,14 @@ const pages=[
 <h2>5. Acceptable use</h2>
 <p>Use the Site lawfully and in a way that does not disrupt it. The Site accepts no user content, and supplying unlawful content is prohibited.</p>
 <h2>6. Content and licences</h2>
-<p>The source code is public and available under the MIT licence in the <a href="${operator.repo}" rel="noopener noreferrer">project repository</a>. The Anton and Inter fonts are available under the SIL Open Font License 1.1. The illustrations were made for the Site from geometric shapes and show no frames from the productions.</p>
+<p>The source code, texts and illustrations are public and available under the MIT licence in the <a href="${operator.repo}" rel="noopener noreferrer">project repository</a>. The Anton and Inter fonts are available under the SIL Open Font License 1.1. The illustrations were made for the Site from geometric shapes and show no frames from the productions.</p>
 <h2>7. Accuracy and liability</h2>
 <p>The viewing order is the authors’ suggestion. Running times, dates and availability on streaming services are approximate and may change without our knowledge. Each service’s catalogue depends on your region, account and plan. External links lead to services the Provider does not control.</p>
 <p>The Site is provided free of charge and as is. The Provider does not guarantee uninterrupted operation and may change or close the Site. Progress saved in your browser can be removed by the browser or by you, so download a backup in the settings. Nothing in these terms limits consumer rights that cannot be excluded by law.</p>
 <h2>8. Complaints</h2>
 <p>Send comments and complaints about the Site to ${mail}. Describe the problem and give a reply address. We answer within 14 days of receiving your message.</p>
 <h2>9. Final provisions</h2>
-<p>The <a href="en/privacy/">Privacy policy</a> explains how data is handled. The Provider may change these terms for important reasons, such as changes in the law or in the Site’s features. A new version applies from the day it is published here. Polish law governs matters not covered by these terms.</p>`},
+<p>The <a href="en/privacy/">Privacy policy</a> explains how data is handled. The Provider may change these terms for important reasons, such as changes in the law or in the Site’s features. A new version applies from the day it is published here. Polish law governs matters not covered by these terms. This does not deprive consumers of the protection given by mandatory rules of the country where they live.</p>`},
 
 {lang:'en',kind:'privacy',path:'en/privacy/',title:'Privacy and cookie policy – Plan seansów',
  description:'Plan seansów uses no cookies, analytics or ads. See what your browser stores, what the hosting provider processes and how to contact us.',
@@ -108,10 +110,10 @@ const pages=[
 <li>The hosting provider processes your IP address in its server logs.</li>
 </ul>
 <h2>1. Data controller</h2>
-<p>The controller is ${operator.name}, ${operator.street}, ${operator.city}, Poland, KRS ${operator.krs}, NIP ${operator.nip}. For privacy matters write to ${mail}.</p>
+<p>The controller is ${operator.name}, ${operator.street}, ${operator.city}, Poland, KRS ${operator.krs} (<span lang="pl">${operator.court}</span>), NIP ${operator.nip}, share capital ${operator.capital.en}. For privacy matters write to ${mail}.</p>
 <h2>2. What data is processed</h2>
-<p><strong>Connection data.</strong> The Site runs on GitHub Pages. The hosting provider, GitHub, Inc. (USA), logs visitors’ IP addresses for security purposes, whether or not you have a GitHub account. We have no access to these logs and do not combine them with other information. The legal basis is our legitimate interest in serving the Site securely (Article 6(1)(f) GDPR). Data may be transferred to the United States as described in the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">GitHub privacy statement</a>.</p>
-<p><strong>Correspondence.</strong> When you write to us, we process your email address and message to reply and handle the matter (Article 6(1)(f) GDPR). We keep messages for as long as the matter requires and for the limitation period of any claims.</p>
+<p><strong>Connection data.</strong> The Site runs on GitHub Pages. The hosting provider, GitHub, Inc. (USA), logs visitors’ IP addresses for security purposes, whether or not you have a GitHub account. GitHub does this on its own behalf, as a separate controller of those logs. We have no access to them and do not combine them with other information. The <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">GitHub privacy statement</a> describes this processing, including transfers to the United States.</p>
+<p><strong>Correspondence.</strong> When you write to us, we process your email address and message to reply and handle the matter (Article 6(1)(f) GDPR). Messages are handled by our email provider, which processes them on our behalf. We keep messages for as long as the matter requires and for the limitation period of any claims.</p>
 <p>We do not profile visitors or make automated decisions about them.</p>
 <h2>3. Cookies and browser storage</h2>
 <p>The Site sets no cookies, so it shows no consent banner.</p>

@@ -95,7 +95,7 @@ function info(){
  tr('<h3>Ilustracje i teksty</h3><p>Panorama, miniatury i ikony powstały na potrzeby tej strony z figur geometrycznych. Ilustracje są umowne i nie przedstawiają kadrów z produkcji. Przy opracowaniu opisów, rysunków i kodu wykorzystano AI. Kolejność łącząca różne światy to propozycja autorów.</p>')+
  tr('<button class="link" data-act="sources">Zobacz źródła i metodologię</button>')+
  tr('<h3>Operator strony</h3><p>Stronę prowadzi BAXY IT Sp. z o.o. z Gdyni. Kontakt: contact@baxy.it. Kod źródłowy jest publiczny.</p>')+
- '<a href="'+legalLinks()[0]+'">'+tr('Regulamin')+'</a><a href="'+legalLinks()[1]+'">'+tr('Polityka prywatności')+'</a>'+
+ [tr('Regulamin'),tr('Polityka prywatności')].map((name,i)=>'<a hreflang="'+(lang==='pl'?'pl':'en')+'" href="'+legalLinks()[i]+'">'+name+'</a>').join('')+
  tr('<h3>Fonty</h3><p>Anton i Inter są udostępniane na licencji SIL Open Font License 1.1. Pliki wczytują się z tej samej strony.</p>')+
  tr('<a href="fonts/Anton-OFL.txt" target="_blank" rel="noopener noreferrer">Anton · The Anton Project Authors · licencja</a>')+
  tr('<a href="fonts/Inter-OFL.txt" target="_blank" rel="noopener noreferrer">Inter · The Inter Project Authors · licencja</a>')+
@@ -859,6 +859,7 @@ function languageNavigation(){
   const page=pages[lang];
   $('.guide h2').textContent=page.heading;
   $$('.guide p').forEach((el,i)=>el.textContent=page.guide[i]);
+  $$('footer a[data-legal]').forEach(a=>{a.setAttribute('href',legalLinks()[a.dataset.legal]);a.hreflang=lang==='pl'?'pl':'en'});
   for(const r of catalog)r.search=simplify([fullName(r),r.pl,r.year,r.period,tr(r.period),tr(r.type),tracks[r.track],r.season?'S'+r.season:'',r.type].join(' '));
   $('#toast').hidden=true;
   metadata();render();scrollState();
