@@ -148,7 +148,7 @@ dialog{scroll-padding-top:90px;scroll-padding-bottom:85px}
 .dialoghead h2{font-size:1.8rem;letter-spacing:.02em}
 .dialoghead button{flex:none;background:#2a2b33;color:#fff}
 dialog p,#warn{font-size:1rem;line-height:1.62;color:#c2c3ce;margin:10px 0 16px}
-dialog h3{margin:20px 0 8px;line-height:1.4;font-weight:660;font-size:1.04rem}
+#install{display:flex;align-items:center;gap:8px;min-height:44px;color:#c1c2cd;font-size:.82rem;font-weight:490} #install svg{width:18px;flex:none} dialog .steps{margin:6px 0 16px;padding-left:1.4em;color:#c2c3ce;line-height:1.62} dialog .steps li{margin:6px 0;padding-left:4px} dialog h3{margin:20px 0 8px;line-height:1.4;font-weight:660;font-size:1.04rem}
 dialog a{display:block;font-size:.9rem;color:#c2c4ce;padding:10px 0;border-bottom:1px solid #34353d}
 dialog a:hover{color:white;text-decoration:underline;text-underline-offset:3px}
 dialog a strong{color:#f2f2f5}
