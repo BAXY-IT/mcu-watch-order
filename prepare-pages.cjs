@@ -14,7 +14,7 @@ const folder=lang=>lang==='pl'?'':lang+'/';
 const address=lang=>new URL(folder(lang),base).href;
 const safe=v=>v.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const alts=[...languages,'x-default'].map(lang=>{
- const url=address(lang==='x-default'?'pl':lang);
+ const url=address(lang==='x-default'?'en':lang);
  return '<link rel="alternate" hreflang="'+lang+'" href="'+safe(url)+'">';
 });
 const write=(name,body)=>fs.writeFileSync(path.join(site,name),body);

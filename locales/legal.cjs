@@ -28,7 +28,7 @@ const pages=[
 <p>Serwis to bezpłatny, niezależny przewodnik fanowski. Pokazuje proponowaną kolejność oglądania filmów i seriali, pozwala zaznaczać obejrzane pozycje i prowadzi do kart tytułów w serwisach VOD. Serwis nie udostępnia filmów ani seriali i niczego nie sprzedaje.</p>
 <p>Serwis nie jest powiązany z Marvel, Disney, Sony ani z żadną platformą VOD. Nazwy produkcji, postaci i platform służą wyłącznie do identyfikacji i należą do ich właścicieli, którzy nie są twórcami ani sponsorami przewodnika.</p>
 <h2>3. Usługi i zawarcie umowy</h2>
-<p>Usługodawca świadczy drogą elektroniczną usługę przeglądania przewodnika oraz, na życzenie użytkownika, zapisywania postępu w pamięci jego przeglądarki. Korzystanie nie wymaga konta ani podawania danych. Umowa zostaje zawarta z chwilą otwarcia Serwisu i rozwiązuje się z chwilą jego opuszczenia, bez dodatkowych oświadczeń.</p>
+<p>Usługodawca świadczy drogą elektroniczną usługę przeglądania przewodnika oraz zapisywania postępu w pamięci jego przeglądarki. Korzystanie nie wymaga konta ani podawania danych. Umowa zostaje zawarta z chwilą otwarcia Serwisu i rozwiązuje się z chwilą jego opuszczenia, bez dodatkowych oświadczeń.</p>
 <h2>4. Wymagania techniczne</h2>
 <p>Potrzebne są urządzenie z dostępem do internetu i aktualna przeglądarka z włączoną obsługą JavaScript. Bez JavaScriptu widoczna jest sama lista tytułów. Zapis postępu wymaga dostępu do pamięci przeglądarki (localStorage).</p>
 <h2>5. Zasady korzystania</h2>
@@ -51,7 +51,7 @@ const pages=[
 <ul>
 <li>Serwis nie ma kont, formularzy, reklam ani skryptów analitycznych.</li>
 <li>Serwis nie zapisuje plików cookies.</li>
-<li>Postęp oglądania zostaje na Twoim urządzeniu i tylko wtedy, gdy włączysz zapis.</li>
+<li>Postęp oglądania zapisuje się wyłącznie na Twoim urządzeniu.</li>
 <li>Dostawca hostingu przetwarza adres IP w dziennikach serwera.</li>
 </ul>
 <h2>1. Administrator danych</h2>
@@ -62,8 +62,8 @@ const pages=[
 <p>Nie profilujemy użytkowników i nie podejmujemy wobec nich zautomatyzowanych decyzji.</p>
 <h2>3. Cookies i pamięć przeglądarki</h2>
 <p>Serwis nie zapisuje plików cookies, dlatego nie wyświetla banera zgody.</p>
-<p>Po włączeniu przełącznika „Zapamiętuj postęp na urządzeniu” przeglądarka zapisuje w pamięci lokalnej (localStorage) jeden wpis o nazwie <code>plan-seansow-local-v1</code>. Zawiera on obejrzane odcinki, zakładki, wybrane seriale, filtry, kraj VOD i układ listy. Wpis nie opuszcza urządzenia i nie służy do śledzenia. Zapis jest niezbędny do świadczenia usługi, której wyraźnie żądasz, więc nie wymaga odrębnej zgody (art. 399 ust. 3 Prawa komunikacji elektronicznej).</p>
-<p>Zapis usuniesz w ustawieniach Serwisu przyciskiem „Usuń lokalny zapis” albo przez wyczyszczenie danych strony w przeglądarce. Bez włączonego zapisu postęp znika po odświeżeniu lub zamknięciu strony.</p>
+<p>Gdy zaznaczasz odcinek, dodajesz zakładkę albo zmieniasz ustawienia listy, przeglądarka zapisuje w pamięci lokalnej (localStorage) wpis o nazwie <code>plan-seansow-local-v1</code>. Zawiera on obejrzane odcinki, zakładki, wybrane seriale, filtry, kraj VOD i układ listy. Gdy wybierasz język z menu, przeglądarka zapisuje też wpis <code>plan-seansow-lang-v1</code> z kodem języka. Wpisy nie opuszczają urządzenia i nie służą do śledzenia. Przy pierwszym otwarciu Serwis dobiera język i kraj VOD do ustawień językowych przeglądarki; odczyt odbywa się na urządzeniu. Zapis jest niezbędny do świadczenia usługi, której wyraźnie żądasz, więc nie wymaga odrębnej zgody (art. 399 ust. 3 Prawa komunikacji elektronicznej).</p>
+<p>Wpisy usuniesz, czyszcząc dane strony w przeglądarce. Przycisk „Wyzeruj postęp” w ustawieniach Serwisu usuwa oznaczenia obejrzanych pozycji.</p>
 <h2>4. Linki do innych serwisów</h2>
 <p>Linki do platform VOD, wyszukiwarek i źródeł otwierają się dopiero po kliknięciu. Serwis nie przekazuje wtedy adresu strony, z której przychodzisz. Każdy z tych serwisów przetwarza dane według własnych zasad.</p>
 <h2>5. Twoje prawa</h2>
@@ -82,7 +82,7 @@ const pages=[
 <p>The Site is a free, independent fan guide. It suggests a viewing order for movies and series, lets you mark what you have watched and links to title pages on streaming services. The Site does not host films or series and sells nothing.</p>
 <p>The Site is not affiliated with Marvel, Disney, Sony or any streaming service. Titles, character names and service names are used only to identify the productions. They belong to their owners, who neither created nor sponsor this guide.</p>
 <h2>3. Services and agreement</h2>
-<p>The Provider offers two electronic services: browsing the guide and, at your request, saving your progress in your browser. You need no account and provide no data. The agreement starts when you open the Site and ends when you leave it.</p>
+<p>The Provider offers two electronic services: browsing the guide and saving your progress in your browser. You need no account and provide no data. The agreement starts when you open the Site and ends when you leave it.</p>
 <h2>4. Technical requirements</h2>
 <p>You need a device with internet access and a current browser with JavaScript enabled. Without JavaScript you see the plain list of titles. Saving progress requires access to browser storage (localStorage).</p>
 <h2>5. Acceptable use</h2>
@@ -106,7 +106,7 @@ const pages=[
 <ul>
 <li>The Site has no accounts, forms, ads or analytics scripts.</li>
 <li>The Site sets no cookies.</li>
-<li>Your viewing progress stays on your device, and only if you turn saving on.</li>
+<li>Your viewing progress is saved only on your device.</li>
 <li>The hosting provider processes your IP address in its server logs.</li>
 </ul>
 <h2>1. Data controller</h2>
@@ -117,8 +117,8 @@ const pages=[
 <p>We do not profile visitors or make automated decisions about them.</p>
 <h2>3. Cookies and browser storage</h2>
 <p>The Site sets no cookies, so it shows no consent banner.</p>
-<p>When you turn on “Remember progress on this device”, your browser stores one localStorage entry named <code>plan-seansow-local-v1</code>. It holds watched episodes, bookmarks, selected series, filters, streaming country and list layout. The entry never leaves your device and is not used for tracking. Storing it is necessary to provide a service you explicitly request, so no separate consent is required (Article 399(3) of the Polish Electronic Communications Law, implementing Article 5(3) of the ePrivacy Directive).</p>
-<p>To remove the entry, use the delete button in the Site’s settings or clear the site data in your browser. Without saving turned on, progress disappears when you refresh or close the page.</p>
+<p>When you mark an episode, add a bookmark or change the list settings, your browser stores a localStorage entry named <code>plan-seansow-local-v1</code>. It holds watched episodes, bookmarks, selected series, filters, streaming country and list layout. When you pick a language from the menu, your browser also stores an entry named <code>plan-seansow-lang-v1</code> with the language code. The entries never leave your device and are not used for tracking. On your first visit the Site matches the language and streaming country to your browser’s language settings; this is read on your device only. Storing it is necessary to provide a service you explicitly request, so no separate consent is required (Article 399(3) of the Polish Electronic Communications Law, implementing Article 5(3) of the ePrivacy Directive).</p>
+<p>To remove the entries, clear the site data in your browser. The “Reset progress” button in the Site’s settings removes the watched marks.</p>
 <h2>4. Links to other services</h2>
 <p>Links to streaming services, search engines and sources open only when you click them. The Site does not pass on the address of the page you came from. Each of those services processes data under its own rules.</p>
 <h2>5. Your rights</h2>

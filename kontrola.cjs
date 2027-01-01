@@ -88,7 +88,7 @@ assert(custom([],false,['f','q']).includes(find('dead3')));
 assert(custom([],false,['f','q']).includes(find('fantastic')));
 assert(main.filter(r=>['f','q'].includes(r.track)).every(r=>r.num<find('dead3').num));
 const app=code('app.js');
-const vmData=vm.runInNewContext(code('catalog.js')+code('i18n.js')+app.slice(app.indexOf('const simplify='),app.indexOf('const storeKey='))+';({validate,empty,collections})');
+const vmData=vm.runInNewContext(code('catalog.js')+code('i18n.js')+app.slice(app.indexOf('const simplify='),app.indexOf('const storeKey='))+';({validate,empty,collections,deviceLang,deviceRegion})');
 const old=vmData.validate({seen:['logan:1','shield:1'],saved:['fxdays','shield'],mode:'skip'});
 assert.equal(old.seen.join(','),'logan:1,shield:1');
 assert.equal(old.selectedSeries.length,0);
@@ -168,7 +168,14 @@ for(const language of bundle.languages){
 assert.equal(titles.size,4);
 assert.equal(descriptions.size,4);
 const hosts=vodDomains;
-assert.equal(vmData.validate({...vmData.empty(),region:'unknown'}).region,'pl');
+// Język i region VOD wynikają z ustawień urządzenia; bez dopasowania angielski i katalog USA.
+for(const [tags,lang,region] of [[['pl-PL'],'pl','pl'],[['de-AT','en'],'de','de'],[['en-GB'],'en','uk'],[['en-US'],'en','us'],[['en'],'en','us'],[['es-419','en'],'es','es'],[['fr-FR','pl'],'pl','pl'],[['fr-FR'],'en','us'],[[],'en','us']]){
+ assert.equal(vmData.deviceLang(tags),lang,tags.join());
+ assert.equal(vmData.deviceRegion(tags),region,tags.join());
+}
+assert.equal(vmData.empty().region,'us');
+assert.equal(vmData.validate({...vmData.empty(),region:'unknown'}).region,'us');
+for(const part of ["const langKey='plan-seansow-lang-v1';","localStorage.setItem(langKey,code)","localStorage.getItem(langKey)"])assert(code('app.js').includes(part),part);
 for(const region of Object.keys(bundle.markets)){
  let full=0,clips=0;
  const urls=new Map();
@@ -254,4 +261,14 @@ assert.equal(code('google84854247fca0dc7f.html').trim(),'google-site-verificatio
 for(const f of ['index.html','en/index.html','de/index.html','es/index.html'])assert(/<button data-act="install" id="install" hidden>/.test(code(f)),f);
 for(const key of ['Dodaj do ekranu głównego',...code('app.js').match(/tr\('<ol class="steps">[^']+'\)/g).map(m=>m.slice(4,-2))])assert(bundle.ui[key],key);
 for(const part of ["case 'install':install();break;",'beforeinstallprompt','appinstalled','navigator.standalone','(display-mode: standalone)','const ask=installPrompt;installPrompt=null;'])assert(code('app.js').includes(part),part);
+// Zapis postępu jest zawsze włączony: nie ma przełącznika ani ścieżki, która go wyłącza.
+for(const f of ['index.html','en/index.html','de/index.html','es/index.html','app.js'])for(const part of ['data-act="memory"','role="switch"','stopMemory','remembering','class="remember"'])assert(!code(f).includes(part),f+' '+part);
+assert(code('app.js').includes("function persist(){\n try{localStorage.setItem(storeKey,JSON.stringify(data));$('#warn').hidden=true}\n catch{$('#warn').hidden=false}\n}"));
+for(const key of ['Zapamiętuj postęp na urządzeniu','Wyłączyć zapisywanie?','Trwały zapis jest wyłączony. Lista zniknie po odświeżeniu strony. '])assert(!bundle.ui[key],key);
+for(const page of legal.pages){
+ const text=code(page.path+'index.html');
+ assert(!/włączysz zapis|Po włączeniu przełącznika|na życzenie użytkownika, zapisywania|Usuń lokalny zapis|turn saving on|When you turn on|saving turned on/.test(text),page.path);
+ if(page.kind==='privacy')assert(/art\. 399 ust\. 3|Article 399\(3\)/.test(text)&&/Wyzeruj postęp|Reset progress/.test(text)&&text.includes('plan-seansow-lang-v1'),page.path);
+}
+assert(!/only after the visitor turns saving on/.test(fs.readFileSync('README.md','utf8')));
 console.log('Verified four languages, metadata, default order, all title/region combinations and saved region, branding and legal pages.');

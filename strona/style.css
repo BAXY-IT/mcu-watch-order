@@ -148,7 +148,7 @@ dialog{scroll-padding-top:90px;scroll-padding-bottom:85px}
 .dialoghead h2{font-size:1.8rem;letter-spacing:.02em}
 .dialoghead button{flex:none;background:#2a2b33;color:#fff}
 dialog p,#warn{font-size:1rem;line-height:1.62;color:#c2c3ce;margin:10px 0 16px}
-#install{display:flex;align-items:center;gap:8px;min-height:44px;color:#c1c2cd;font-size:.82rem;font-weight:490} #install svg{width:18px;flex:none} dialog .steps{margin:6px 0 16px;padding-left:1.4em;color:#c2c3ce;line-height:1.62} dialog .steps li{margin:6px 0;padding-left:4px} dialog h3{margin:20px 0 8px;line-height:1.4;font-weight:660;font-size:1.04rem}
+#install{display:flex;margin-top:4px;align-items:center;gap:8px;min-height:44px;color:#c1c2cd;font-size:.82rem;font-weight:490} #install svg{width:18px;flex:none} dialog .steps{margin:6px 0 16px;padding-left:1.4em;color:#c2c3ce;line-height:1.62} dialog .steps li{margin:6px 0;padding-left:4px} dialog h3{margin:20px 0 8px;line-height:1.4;font-weight:660;font-size:1.04rem}
 dialog a{display:block;font-size:.9rem;color:#c2c4ce;padding:10px 0;border-bottom:1px solid #34353d}
 dialog a:hover{color:white;text-decoration:underline;text-underline-offset:3px}
 dialog a strong{color:#f2f2f5}
@@ -403,9 +403,6 @@ button.link,footer button,.plSwitch{min-height:42px}
 /* Plan seansów */
 .fanLabel{display:flex;align-items:center;gap:9px;color:#fec59e;font-size:.715rem;letter-spacing:.15em;font-weight:690;text-transform:uppercase;margin-bottom:12px}
 .fanLabel:before{content:'';width:23px;background:#ff6043;height:2px}
-.remember{display:flex;align-items:center;gap:3px;margin-top:8px;color:#c1c2cd}
-.remember button{font-weight:490;min-height:40px;font-size:.82rem}
-.remember .about{font-family:Georgia,serif;font-size:.85rem;font-weight:600;position:relative;width:35px;font-style:italic}
 .about:before{content:'';width:16px;height:16px;position:absolute;border-radius:50%;border:1px solid #9396a7}
 [data-act=memory] span{width:32px;height:19px;border-radius:12px;background:#30333c;position:relative;display:inline-flex;transition:background .15s;border:1px solid #707280;flex-shrink:0}
 [data-act=memory] span:after{content:'';width:11px;height:11px;position:absolute;top:3px;left:3px;background:white;border-radius:50%;transition:transform .15s}
@@ -416,9 +413,9 @@ button.link,footer button,.plSwitch{min-height:42px}
 #inside a{overflow-wrap:anywhere}
 @media(min-width:1650px){.hero .intro{padding:54px 0 30px}.hero .art{width:1190px}}
 @media(min-width:571px) and (max-width:940px){.intro{padding:33px 0 12px}.hero .art{background-position:63% center}.fanLabel{font-size:.65rem;letter-spacing:.11em}}
-@media(min-width:571px) and (max-width:760px){.top{gap:12px}.intro{padding:29px 0 7px}.stats{width:55%}.actions{gap:9px}.remember button{font-size:.775rem}}
-@media(max-width:570px){.art{height:225px;background-position:60% 41%}.intro{padding:128px 0 3px}.fanLabel{font-size:.6rem;letter-spacing:.11em;gap:6px;margin-bottom:5px}.remember{margin-top:5px}.remember button{font-size:.78rem}.stats{margin:12px 0 16px}.actions .primary,.actions .outline{font-size:.82rem}}
-@media(max-width:375px){.remember button{font-size:.746rem}.actions .primary,.actions .outline{font-size:.77rem}}
+@media(min-width:571px) and (max-width:760px){.top{gap:12px}.intro{padding:29px 0 7px}.stats{width:55%}.actions{gap:9px}}
+@media(max-width:570px){.art{height:225px;background-position:60% 41%}.intro{padding:128px 0 3px}.fanLabel{font-size:.6rem;letter-spacing:.11em;gap:6px;margin-bottom:5px}.stats{margin:12px 0 16px}.actions .primary,.actions .outline{font-size:.82rem}}
+@media(max-width:375px){.actions .primary,.actions .outline{font-size:.77rem}}
 /* Direct links are siblings of the full-card detail button. Keep their tap targets independent. */
 .watchCol{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:165px;width:19%}
 .watchCol .time{width:auto;min-width:0;font-size:.86rem}
