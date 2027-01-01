@@ -250,4 +250,8 @@ for(const font of ['Anton','Inter']){
 assert(!code('style.css').includes('.ttf')&&fs.statSync('strona/baxy.svg').size>500&&!code('baxy.svg').includes('<text'));
 // Plik weryfikacji Google Search Console: usunięcie go odbiera dostęp do usługi.
 assert.equal(code('google84854247fca0dc7f.html').trim(),'google-site-verification: google84854247fca0dc7f.html');
+// Przycisk dodania do ekranu głównego: ukryty w HTML, odsłaniany przez app.js (iOS albo beforeinstallprompt).
+for(const f of ['index.html','en/index.html','de/index.html','es/index.html'])assert(/<button data-act="install" id="install" hidden>/.test(code(f)),f);
+for(const key of ['Dodaj do ekranu głównego',...code('app.js').match(/tr\('<ol class="steps">[^']+'\)/g).map(m=>m.slice(4,-2))])assert(bundle.ui[key],key);
+for(const part of ["case 'install':install();break;",'beforeinstallprompt','appinstalled','navigator.standalone','(display-mode: standalone)'])assert(code('app.js').includes(part),part);
 console.log('Verified four languages, metadata, default order, all title/region combinations and saved region, branding and legal pages.');
