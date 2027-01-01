@@ -874,10 +874,10 @@ function languageNavigation(){
   link.addEventListener('click',ev=>{
    if(ev.button!==0||ev.metaKey||ev.ctrlKey||ev.altKey||ev.shiftKey)return;
    ev.preventDefault();menu.open=false;
+   try{localStorage.setItem(langKey,code)}catch{}
    if(code!==lang){
     const target=local?'#lang='+code:languageURL(code);
     try{history.pushState(null,'',target)}catch{location.hash='lang='+code}
-    try{localStorage.setItem(langKey,code)}catch{}
     apply(code);
    }
    summary.focus({preventScroll:true});

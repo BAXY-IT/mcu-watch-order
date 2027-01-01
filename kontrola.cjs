@@ -175,7 +175,7 @@ for(const [tags,lang,region] of [[['pl-PL'],'pl','pl'],[['de-AT','en'],'de','de'
 }
 assert.equal(vmData.empty().region,'us');
 assert.equal(vmData.validate({...vmData.empty(),region:'unknown'}).region,'us');
-for(const part of ["const langKey='plan-seansow-lang-v1';","localStorage.setItem(langKey,code)","localStorage.getItem(langKey)"])assert(code('app.js').includes(part),part);
+for(const part of ["const langKey='plan-seansow-lang-v1';","try{localStorage.setItem(langKey,code)}catch{}\n   if(code!==lang){","localStorage.getItem(langKey)"])assert(code('app.js').includes(part),part);
 for(const region of Object.keys(bundle.markets)){
  let full=0,clips=0;
  const urls=new Map();
