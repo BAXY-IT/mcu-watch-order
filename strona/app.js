@@ -88,6 +88,18 @@ function memoryChoice(){
  if(modal.open)settings();
  else toast(remembering?tr('Włączono zapis na tym urządzeniu'):tr('Nie udało się włączyć zapisu'));
 }
+// Android and desktop Chrome hand over an install prompt. iOS has no such API, so the button shows the manual steps.
+let installPrompt;
+const installed=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const appleTouch=/iPad|iPhone|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('#install').hidden=installed()});
+addEventListener('appinstalled',()=>{installPrompt=null;$('#install').hidden=true});
+if(appleTouch&&!installed())$('#install').hidden=false;
+function install(){
+ // The prompt event works once. The browser sends a new one if the page can still be installed.
+ if(installPrompt){const ask=installPrompt;installPrompt=null;$('#install').hidden=true;ask.prompt().catch(()=>{});return}
+ panel(tr('Dodaj do ekranu głównego'),tr('<ol class="steps"><li>Otwórz tę stronę w Safari.</li><li>Stuknij Udostępnij, czyli kwadrat ze strzałką w górę. W nowszych wersjach Safari ten przycisk jest schowany pod „···”.</li><li>Wybierz „Do ekranu początkowego”.</li><li>Stuknij „Dodaj”.</li></ol><p>Plan seansów otworzy się potem z ikony, na pełnym ekranie, jak aplikacja. W przeglądarkach wbudowanych w inne aplikacje, na przykład w Messengerze lub Instagramie, tej opcji nie ma.</p><p>Wersja z ekranu głównego ma osobną pamięć. Postęp zapisany w przeglądarce przeniesiesz kopią z ustawień.</p>'));
+}
 const legalLinks=()=>lang==='pl'?['regulamin/','polityka-prywatnosci/']:['en/terms/','en/privacy/'];
 function info(){
  panel(tr('Prywatność i licencje'),
@@ -688,6 +700,7 @@ document.addEventListener('click',ev=>{
   case 'close':if($('#seriesPicker'))cancelSeries();else modal.close();break;
   case 'menu':menu();break;
   case 'about':info();break;
+  case 'install':install();break;
   case 'memory':memoryChoice();break;
   case 'stopMemory':{
    try{localStorage.removeItem(storeKey);remembering=false;syncMemory();modal.close();toast(tr('Usunięto zapis z tej przeglądarki'))}
