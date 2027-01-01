@@ -218,7 +218,7 @@ for(const language of bundle.languages){
  assert(html.includes('<meta name="author" content="BAXY IT">'));
  assert(html.includes('<a class="by" href="https://baxy.it/"')&&html.includes('<img alt="BAXY IT" src="baxy.svg"'));
  assert(html.includes('<link rel="manifest" href="site.webmanifest">')&&html.includes('<link rel="apple-touch-icon" href="apple-touch-icon.png">'));
- for(const href of legal.paths(language))assert(html.includes('<a href="'+href+'">'),language+' '+href);
+ legal.paths(language).forEach((href,i)=>assert(html.includes('<a data-legal="'+i+'" hreflang="'+(language==='pl'?'pl':'en')+'" href="'+href+'">'),language+' '+href));
  assert(!html.includes('.ttf'));
 }
 for(const page of legal.pages){
@@ -227,13 +227,15 @@ for(const page of legal.pages){
  assert(html.includes('<base href="'+'../'.repeat(page.path.split('/').length-1)+'">'),page.path);
  assert.equal((html.match(/<!-- PAGE-URLS -->/g)||[]).length,1,page.path);
  assert.equal((html.match(/<h1>/g)||[]).length,1,page.path);
- for(const fact of [legal.operator.name,legal.operator.krs,legal.operator.nip,legal.operator.email])assert(html.includes(fact),page.path+' '+fact);
+ for(const fact of [legal.operator.name,legal.operator.krs,legal.operator.nip,legal.operator.email,legal.operator.court,legal.operator.capital[page.lang]])assert(fact&&html.includes(fact),page.path+' '+fact);
  assert(!/<script|noindex/.test(html),page.path);
  assert(legal.pages.some(other=>other.kind===page.kind&&other.lang!==page.lang));
 }
 assert(code('polityka-prywatnosci/index.html').includes('plan-seansow-local-v1')&&code('app.js').includes("storeKey='plan-seansow-local-v1'"));
 for(const key of ['Projekt','Regulamin','Polityka prywatności'])assert(bundle.ui[key],key);
-assert(code('app.js').includes('legalLinks()'));
+assert(code('app.js').includes('legalLinks()')&&code('app.js').includes("$$('footer a[data-legal]')"));
+for(const page of legal.pages.filter(p=>p.kind==='terms'))assert(/MIT/.test(code(page.path+'index.html'))&&!/Odpowiadamy|bez naszej wiedzy/.test(code(page.path+'index.html')));
+for(const page of legal.pages.filter(p=>p.kind==='privacy'))assert(/odrębny administrator|separate controller/.test(code(page.path+'index.html')),page.path);
 const manifest=JSON.parse(code('site.webmanifest'));
 assert(manifest.name&&manifest.start_url==='./'&&manifest.icons.length===3);
 for(const icon of manifest.icons){

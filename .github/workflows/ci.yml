@@ -19,3 +19,4 @@ jobs:
           node kontrola.cjs
           node prepare-pages.cjs
           git diff --exit-code -- strona
+          test -z "$(git status --porcelain -- strona)"
