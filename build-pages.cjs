@@ -52,7 +52,7 @@ for(const code of languages){
   .replace(/>([^<>]+)</g,(_,s)=>'>'+sub(s)+'<')
   .replace(/<h1 id="heading">.*?<\/h1>/,'<h1 id="heading">'+t('Chronologia <span>MCU</span>')+'</h1>\n   <button id="upcoming" data-act="next" hidden></button>')
   .replace('<div class="tools">','<div class="tools">'+picker)
-  .replace('href="regulamin/"','href="'+legal.paths(code)[0]+'"').replace('href="polityka-prywatnosci/"','href="'+legal.paths(code)[1]+'"')
+  .replace(/data-legal="(\d)" hreflang="pl" href="[^"]+"/g,(_,i)=>'data-legal="'+i+'" hreflang="'+(code==='pl'?'pl':'en')+'" href="'+legal.paths(code)[i]+'"')
   .replace('<div class="art"></div>','<div class="art" aria-hidden="true"></div>')
   .replace(/(<section id="rows"[^>]*>)<\/section>/,'$1<div class="staticOrder">'+order+'</div></section>\n  '+guide);
  before=before.replace('src="sources.js"></script>','src="sources.js"></script>\n<script defer src="regional.js"></script>\n<script defer src="i18n.js"></script>').replace('href="img/cover.','href="img/eyes.');
