@@ -248,4 +248,6 @@ for(const font of ['Anton','Inter']){
  assert(code('style.css').includes('url(fonts/'+font+'.woff2) format("woff2")')&&fs.existsSync('strona/fonts/'+font+'-OFL.txt'));
 }
 assert(!code('style.css').includes('.ttf')&&fs.statSync('strona/baxy.svg').size>500&&!code('baxy.svg').includes('<text'));
+// Plik weryfikacji Google Search Console: usunięcie go odbiera dostęp do usługi.
+assert.equal(code('google84854247fca0dc7f.html').trim(),'google-site-verification: google84854247fca0dc7f.html');
 console.log('Verified four languages, metadata, default order, all title/region combinations and saved region, branding and legal pages.');
