@@ -46,8 +46,22 @@ for(const r of catalog){
  r.units.forEach(k=>identifiers.add(k));
  r.search=simplify([fullName(r),r.pl,r.year,r.period,tr(r.period),tr(r.type),tracks[r.track],r.season?'S'+r.season:'',r.type].join(' '));
 }
+// Language and VOD country follow the device settings. English and the US catalogue are the fallback.
+const preferred=()=>typeof navigator==='undefined'?[]:navigator.languages?.length?navigator.languages:[navigator.language||''];
+const deviceLang=tags=>{
+ for(const tag of tags){const code=String(tag).slice(0,2).toLowerCase();if(languages.includes(code))return code}
+ return 'en';
+};
+const regionByCountry={pl:'pl',us:'us',gb:'uk',de:'de',es:'es'},regionByLang={pl:'pl',de:'de',es:'es',en:'us'};
+const deviceRegion=tags=>{
+ for(const tag of tags){
+  const [code,...rest]=String(tag).toLowerCase().split('-'),region=regionByCountry[rest.at(-1)]||regionByLang[code];
+  if(region)return region;
+ }
+ return 'us';
+};
 const key='maraton-mcu-v1';
-const empty=()=>({seen:[],saved:[],region:'pl',layout:'list',collection:'full',kind:0,mode:'skip',selectedSeries:[],hiddenFox:[],poland:false});
+const empty=()=>({seen:[],saved:[],region:deviceRegion(preferred()),layout:'list',collection:'full',kind:0,mode:'skip',selectedSeries:[],hiddenFox:[],poland:false});
 function validate(v){
  if(!v||!Array.isArray(v.seen)||!Array.isArray(v.saved))throw Error('format');
  const seen=[...new Set(v.seen.filter(s=>identifiers.has(s)))],saved=[...new Set(v.saved.filter(s=>typeof s==='string'&&Object.hasOwn(byId,s)))];
@@ -55,38 +69,23 @@ function validate(v){
  const mode=Object.hasOwn(optionalModes,v.mode)?v.mode:(v.collection==='legacy'?'include':'skip');
  const selectedSeries=Array.isArray(v.selectedSeries)?[...new Set(v.selectedSeries.filter(id=>optionalSeries.has(id)))]:[];
  const hiddenFox=Object.keys(foxGroups).filter(k=>Array.isArray(v.hiddenFox)&&v.hiddenFox.includes(k));
- return {seen,saved,region:Object.hasOwn(markets,v.region)?v.region:'pl',mode,selectedSeries,hiddenFox,poland:v.poland===true,layout:v.layout==='grid'?'grid':'list',collection:Object.keys(collections).includes(v.collection)?v.collection:'full',kind:types[v.kind]&&Number.isInteger(v.kind)?v.kind:0};
+ return {seen,saved,region:Object.hasOwn(markets,v.region)?v.region:deviceRegion(preferred()),mode,selectedSeries,hiddenFox,poland:v.poland===true,layout:v.layout==='grid'?'grid':'list',collection:Object.keys(collections).includes(v.collection)?v.collection:'full',kind:types[v.kind]&&Number.isInteger(v.kind)?v.kind:0};
 }
 // The portable backup keeps the original schema. The web edition uses its own storage key.
 const storeKey='plan-seansow-local-v1';
-let remembering=false;
+const langKey='plan-seansow-lang-v1';
 function load(){
  try{
   const v=localStorage.getItem(storeKey);
   if(!v)return empty();
-  const result=validate(JSON.parse(v));
-  remembering=true;
-  return result;
+  return validate(JSON.parse(v));
  }catch{$('#warn').hidden=false;return empty()}
 }
 let data=load(),savedOnly=false,statusTab='all',query='',closed=new Set(),draft,nextItem,pending,undo=null,timer;
 const modal=$('#modal'),inside=$('#inside');
-function syncMemory(){
- $$('[data-act=memory]').forEach(b=>b.setAttribute('aria-checked',String(remembering)));
-}
 function persist(){
- if(!remembering)return;
  try{localStorage.setItem(storeKey,JSON.stringify(data));$('#warn').hidden=true}
- catch{remembering=false;syncMemory();$('#warn').hidden=false}
-}
-function memoryChoice(){
- if(remembering){
-  panel(tr('Wyłączyć zapisywanie?'), tr('<p>Usuń zapis z tej przeglądarki, aby wyłączyć zapamiętywanie. Obecna lista pozostanie widoczna do odświeżenia lub zamknięcia strony.</p><div class="formrow"><button data-act="export">')+icon('save')+tr('Pobierz kopię</button></div><div class="focusActions"><button class="outline" data-act="close">Anuluj</button><button class="danger" data-act="stopMemory">Usuń lokalny zapis</button></div>'));
-  return;
- }
- remembering=true;persist();syncMemory();
- if(modal.open)settings();
- else toast(remembering?tr('Włączono zapis na tym urządzeniu'):tr('Nie udało się włączyć zapisu'));
+ catch{$('#warn').hidden=false}
 }
 // Android and desktop Chrome hand over an install prompt. iOS has no such API, so the button shows the manual steps.
 let installPrompt;
@@ -111,8 +110,8 @@ function info(){
  tr('<h3>Fonty</h3><p>Anton i Inter są udostępniane na licencji SIL Open Font License 1.1. Pliki wczytują się z tej samej strony.</p>')+
  tr('<a href="fonts/Anton-OFL.txt" target="_blank" rel="noopener noreferrer">Anton · The Anton Project Authors · licencja</a>')+
  tr('<a href="fonts/Inter-OFL.txt" target="_blank" rel="noopener noreferrer">Inter · The Inter Project Authors · licencja</a>')+
- tr('<h3>Twoje wybory</h3><p>Bez włączonego zapisu postęp znika po zamknięciu lub odświeżeniu strony. Włączając „Zapamiętuj postęp na urządzeniu”, prosisz o zapis obejrzanych odcinków, zakładek, wyboru seriali, filtrów i układu w pamięci tej przeglądarki (localStorage). Przy otwarciu lista odczytuje poprzedni zapis, jeśli istnieje.</p>')+
- tr('<p>Zapis zostaje do chwili wyłączenia tej opcji lub usunięcia danych strony z przeglądarki. Inne osoby używające tego profilu przeglądarki mogą widzieć postęp. W ustawieniach możesz zapisać kopię do pliku lub usunąć zapis.</p>')+
+ tr('<h3>Twoje wybory</h3><p>Lista zapisuje obejrzane odcinki, zakładki, wybór seriali, filtry, kraj VOD, układ i wybrany język w pamięci tej przeglądarki (localStorage). Zapis powstaje, gdy coś zaznaczysz lub zmienisz. Przy otwarciu lista odczytuje poprzedni zapis, jeśli istnieje.</p>')+
+ tr('<p>Zapis zostaje do chwili usunięcia danych strony z przeglądarki. Inne osoby używające tego profilu przeglądarki mogą widzieć postęp. W ustawieniach możesz zapisać kopię do pliku lub wyzerować postęp.</p>')+
  tr('<button class="link" data-act="settings">Ustawienia i kopia postępu</button>')+
  tr('<h3>Połączenia z innymi serwisami</h3><p>Aplikacja nie wysyła listy do serwera i nie zawiera skryptów reklamowych ani analitycznych. Kopie JSON są przetwarzane na urządzeniu. Linki do serwisów zewnętrznych otwierają się po kliknięciu. Dostawca hostingu może przetwarzać dane połączenia, takie jak adres IP.</p>')+
  ($('meta[name="hosting-provider"][content="GitHub Pages"]')?'<p>'+tr('GitHub Pages rejestruje i przechowuje adres IP odwiedzającego w celach bezpieczeństwa, także bez logowania do GitHuba.')+'</p>':''),true);
@@ -619,7 +618,7 @@ function sources(){
 }
 function settings(){
  const eps=catalog.filter(r=>r.season).reduce((s,r)=>s+count(r),0);
- panel(tr('Twój postęp'),'<h3>'+watched(catalog)+tr(' z ')+catalog.length+tr(' pozycji łącznie z archiwum</h3><p>Obejrzane odcinki: ')+eps+tr('. Zapisane pozycje: ')+data.saved.length+tr('. Każdy film, sezon lub wydzielony blok to jedna pozycja. Pasek uwzględnia też część obejrzanych odcinków.</p><div class="remember"><button role="switch" aria-checked="')+remembering+tr('" data-act="memory"><span></span>Zapamiętuj postęp na urządzeniu</button><button class="about" data-act="about" aria-label="Prywatność i licencje">i</button></div><h3>Kopia zapasowa</h3><p>')+(remembering?tr('Zmiany zapisują się w tej przeglądarce. '):tr('Trwały zapis jest wyłączony. Lista zniknie po odświeżeniu strony. '))+tr('Aby przenieść listę na inne urządzenie, zapisz kopię i wczytaj ją na drugim urządzeniu.</p><div class="formrow"><button data-act="export">')+icon('save')+tr('Pobierz kopię</button><button data-act="import">Wczytaj kopię</button></div><div class="focusActions"><button class="danger" data-act="reset">Wyzeruj postęp</button></div>'));
+ panel(tr('Twój postęp'),'<h3>'+watched(catalog)+tr(' z ')+catalog.length+tr(' pozycji łącznie z archiwum</h3><p>Obejrzane odcinki: ')+eps+tr('. Zapisane pozycje: ')+data.saved.length+tr('. Każdy film, sezon lub wydzielony blok to jedna pozycja. Pasek uwzględnia też część obejrzanych odcinków.</p>')+tr('<h3>Kopia zapasowa</h3><p>')+tr('Zmiany zapisują się w tej przeglądarce. ')+tr('Aby przenieść listę na inne urządzenie, zapisz kopię i wczytaj ją na drugim urządzeniu.</p><div class="formrow"><button data-act="export">')+icon('save')+tr('Pobierz kopię</button><button data-act="import">Wczytaj kopię</button></div><div class="focusActions"><button class="danger" data-act="reset">Wyzeruj postęp</button></div>'));
 }
 function menu(){
  panel('Plan seansów',[['home','timeline',tr('Oś czasu')],['saved','bookmark',tr('Zapisane')],['archive','film',tr('Archiwum Spider-Mana')],['comics','book',tr('Komiksy')],['sources','library',tr('Źródła i metodologia')],['about','book',tr('Prywatność i licencje')],['settings','gear',tr('Ustawienia i kopia postępu')]].map(([a,i,t])=>'<button class="compact" data-act="'+a+'">'+icon(i)+t+'</button>').join(''));
@@ -678,9 +677,8 @@ function scrollState(){
 window.addEventListener('scroll',scrollState,{passive:true});
 window.addEventListener('storage',e=>{
  if(e.key!==storeKey&&e.key!==null)return;
- remembering=false;
- if(e.newValue)data=load();
- syncMemory();undo=null;$('#toast').hidden=true;modal.close();render();
+ data=e.newValue?load():empty();
+ undo=null;$('#toast').hidden=true;modal.close();render();
 });
 let outsideDown=false;
 modal.addEventListener('pointerdown',e=>{outsideDown=e.target===modal});
@@ -701,12 +699,6 @@ document.addEventListener('click',ev=>{
   case 'menu':menu();break;
   case 'about':info();break;
   case 'install':install();break;
-  case 'memory':memoryChoice();break;
-  case 'stopMemory':{
-   try{localStorage.removeItem(storeKey);remembering=false;syncMemory();modal.close();toast(tr('Usunięto zapis z tej przeglądarki'))}
-   catch{modal.close();$('#warn').hidden=false}
-   break;
-  }
   case 'sources':sources();break;
   case 'comics':panel(tr('Komiksy a MCU'),tr('<p>Filmowe prequele uzupełniają wydarzenia na ekranie. Klasyczne serie Marvela pomagają rozpoznać inspiracje, ale mają własną chronologię.</p>')+comicNotes.map(c=>comicHTML(c,true)).join(''),true);break;
   case 'settings':settings();break;
@@ -778,10 +770,9 @@ document.addEventListener('click',ev=>{
   case 'confirm':{const before={seen:data.seen};data={...data,seen:[]};resetView();update();toast(tr('Wyzerowano postęp'),before)}break;
  }
 });
-syncMemory();
 render();
 scrollState();
-// Preserve in-memory progress during language changes, even with browser storage turned off.
+// Preserve in-memory progress during language changes, even when browser storage is unavailable.
 function languageNavigation(){
  const menu=$('.langMenu'),summary=menu.querySelector('summary');
  const root=new URL('.',document.baseURI);
@@ -883,6 +874,7 @@ function languageNavigation(){
   link.addEventListener('click',ev=>{
    if(ev.button!==0||ev.metaKey||ev.ctrlKey||ev.altKey||ev.shiftKey)return;
    ev.preventDefault();menu.open=false;
+   try{localStorage.setItem(langKey,code)}catch{}
    if(code!==lang){
     const target=local?'#lang='+code:languageURL(code);
     try{history.pushState(null,'',target)}catch{location.hash='lang='+code}
@@ -895,6 +887,14 @@ function languageNavigation(){
  document.addEventListener('click',ev=>{if(!menu.contains(ev.target))menu.open=false});
  menu.addEventListener('keydown',ev=>{if(ev.key==='Escape'){menu.open=false;summary.focus()}});
  menu.addEventListener('focusout',ev=>{if(ev.relatedTarget&&!menu.contains(ev.relatedTarget))menu.open=false});
+ // A language picked from the menu wins, then the device language. Crawlers keep the language of the address.
+ let saved;
+ try{saved=localStorage.getItem(langKey)}catch{}
+ const robot=navigator.webdriver||/bot|crawl|spider|lighthouse|inspection/i.test(navigator.userAgent);
+ const wanted=languages.includes(saved)?saved:robot?addressLang():deviceLang(preferred());
+ if(wanted!==addressLang()){
+  try{history.replaceState(null,'',local?'#lang='+wanted:languageURL(wanted))}catch{location.hash='lang='+wanted}
+ }
  if(addressLang()!==lang)apply(addressLang());else metadata();
 }
 languageNavigation();

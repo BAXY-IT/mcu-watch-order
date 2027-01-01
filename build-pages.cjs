@@ -33,7 +33,7 @@ for(const code of languages){
   '<meta name="twitter:card" content="'+(pub?'summary_large_image':'summary')+'">',
   '<meta name="twitter:title" content="'+esc(d.title)+'">',
   '<meta name="twitter:description" content="'+esc(d.description)+'">',
-  '<noscript><style>header nav,.tools button,.tools .divider,.sticky,.hero .stats,.hero .actions,.hero .remember,footer button{display:none!important}.tools{margin-left:auto}.hero .intro{padding-bottom:30px}</style></noscript>',
+  '<noscript><style>header nav,.tools button,.tools .divider,.sticky,.hero .stats,.hero .actions,footer button{display:none!important}.tools{margin-left:auto}.hero .intro{padding-bottom:30px}</style></noscript>',
   '<!-- PAGE-URLS -->',
   '<script type="application/ld+json">'+script(structured)+'</script>'
  ].join('\n');

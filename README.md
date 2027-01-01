@@ -9,7 +9,7 @@ A side project by [BAXY IT](https://baxy.it/), a product studio from Gdynia, Pol
 ## What it is
 
 - A static site. No framework, no npm dependencies, no API keys.
-- No cookies, analytics, ads or third-party scripts. Progress is saved in the browser's localStorage, and only after the visitor turns saving on.
+- No cookies, analytics, ads or third-party scripts. Progress is saved only in the browser's localStorage, on the visitor's device.
 - Four languages with their own URLs, canonical and hreflang links, JSON-LD, a sitemap and share images.
 - Illustrations are drawn from geometric shapes for this project. No stills or posters from the productions.
 
