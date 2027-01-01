@@ -1,0 +1,21 @@
+name: Checks
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and test the static site
+        env:
+          PAGES_BASE_URL: https://example.org/preview/
+        run: |
+          node build-pages.cjs
+          node kontrola.cjs
+          node prepare-pages.cjs
+          git diff --exit-code -- strona
